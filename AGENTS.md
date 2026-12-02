@@ -122,7 +122,7 @@ Làm tuần tự theo **3 cột mốc** trong [docs/MVP_LOCK.md](docs/MVP_LOCK.m
 **Checklist & Tooling tích hợp sẵn trong repo:**
 - **Skills (`.agents/skills/`):** `godot-gdscript` (GDScript 2.0 static typing + style guide), `godot-4-api-pitfalls` (tránh nhầm API Godot 3), `godot-signals`, `godot-control-layout`, `godot-scene-organization`, và `chaos-board-testing`.
 - **Rules (`.agents/rules/`):** [chaos-board-gdscript.md](.agents/rules/chaos-board-gdscript.md).
-- **Test Framework:** `GUT v9.6.1` đã cài tại `addons/gut/` (cấu hình trong `.gutconfig.json`). Viết test kế thừa `GutTest` trong `tests/unit/` và `tests/integration/`.
+- **Test Framework:** `GUT v9.4.0` (tương thích Godot 4.3–4.4) đã cài tại `addons/gut/` (cấu hình trong `.gutconfig.json`). Viết test kế thừa `GutTest` trong `tests/unit/` và `tests/integration/`.
 - **Lint & CI:** Cấu hình `gdtoolkit` (`.gdlintrc`) và GitHub Actions (`.github/workflows/ci.yml`) tự động chạy docs check, `gdformat --check`, `gdlint`, và `godot --headless` GUT tests mỗi lần push lên `main`.
 - Không xóa `.gitkeep` ở thư mục đang còn trống; chỉ xóa khi đã có file code thật bên trong.
 - Mọi Rule mới phải tách `RuleDefinition` (immutable) khỏi `RuleInstance` (mutable runtime) và có unit test độc lập + interaction test.

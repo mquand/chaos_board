@@ -70,7 +70,7 @@ jobs:
           use-dotnet: false
 
       - name: Import Godot project
-        run: godot --headless --path . --import || true
+        run: timeout 60 godot --headless --path . --import --quit || true
 
       - name: Run GUT test suite
-        run: godot --headless --path . -s addons/gut/gut_cmdln.gd -gconfig=res://.gutconfig.json -gexit
+        run: timeout 60 godot --headless --path . -s addons/gut/gut_cmdln.gd -gconfig=res://.gutconfig.json -gexit
