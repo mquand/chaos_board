@@ -148,3 +148,73 @@ func test_disappearing_tiles_collapse_and_protect_king() -> void:
 		ChaosEnums.TileState.DISAPPEARING_WARN,
 	)
 	assert_true(next_state.units.has("bk"))
+
+
+func test_worker_pawn_side_step_and_spawn_disappearing_tile() -> void:
+	var chess := ChessModule.new()
+	var engine := RuleEngine.new()
+	ChaosRulesMVP.register_all(engine)
+
+	var state: MatchState = (
+		chess
+		. create_initial_state(
+			{
+				"width": 6,
+				"height": 6,
+				"custom_pieces":
+				[
+					{
+						"id": "wk",
+						"side": ChessConstants.WHITE,
+						"type": ChessConstants.KING,
+						"pos": Vector2i(4, 5)
+					},
+					{
+						"id": "wp",
+						"side": ChessConstants.WHITE,
+						"type": ChessConstants.PAWN,
+						"pos": Vector2i(2, 3),
+						"has_moved": true
+					},
+					{
+						"id": "bk",
+						"side": ChessConstants.BLACK,
+						"type": ChessConstants.KING,
+						"pos": Vector2i(0, 0)
+					},
+				],
+			}
+		)
+	)
+	engine.attach_rule_to_state(state, ChaosRulesMVP.RULE_BACKWARD_PAWNS, "", {"side_step": true})
+
+	var coord := TransactionCoordinator.new()
+	coord.set_effect_handler(Callable(ChaosRulesMVP, "handle_effect"))
+	var req_side := (
+		ActionRequest
+		. new(
+			ChessConstants.WHITE,
+			ChessModule.ACTION_MOVE,
+			{"unit_id": "wp", "to": Vector2i(3, 3)},
+			state.state_version,
+		)
+	)
+	var out: Dictionary = (
+		coord
+		. execute_action(
+			state,
+			req_side,
+			chess,
+			engine,
+			[{"type": ChaosRulesMVP.EFFECT_SPAWN_DISAPPEARING_TILE, "countdown": 3}],
+		)
+	)
+	assert_eq((out["result"] as ActionResult).status, ChaosEnums.ActionStatus.COMMITTED)
+	var next_state: MatchState = out["state"]
+	assert_eq((next_state.units["wp"] as Unit).pos, Vector2i(3, 3))
+	var warn_found: bool = false
+	for tile: Dictionary in next_state.board.tiles.values():
+		if int(tile.get("state", 0)) == ChaosEnums.TileState.DISAPPEARING_WARN:
+			warn_found = true
+			break
+	assert_true(warn_found)

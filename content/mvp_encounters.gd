@@ -19,8 +19,8 @@ static func create_match_setup(
 	var subtitle: String = ""
 
 	if match_index == 1:
-		title = "Match 1/3 — The Rulebreaker's Warmup (6x6)"
-		subtitle = "Backward Pawns is active. Watch out for Boss bluffs!"
+		title = TranslationServer.translate("MATCH_1_TITLE")
+		subtitle = TranslationServer.translate("MATCH_1_SUB")
 		state = (
 			chess
 			. create_initial_state(
@@ -97,10 +97,27 @@ static func create_match_setup(
 				rng,
 			)
 		)
-		engine.attach_rule_to_state(state, ChaosRulesMVP.RULE_BACKWARD_PAWNS)
+		engine.attach_rule_to_state(
+			state, ChaosRulesMVP.RULE_BACKWARD_PAWNS, "", {"side_step": true}
+		)
+		engine.attach_rule_to_state(state, ChaosRulesMVP.RULE_DISAPPEARING_TILES)
+		(
+			engine
+			. attach_rule_to_state(
+				state,
+				ChaosRulesMVP.RULE_FINE_PRINT,
+				BossRulebreaker.BOSS_ID,
+				{
+					"clause_hidden": true,
+					"clause_text": "White King leaps like Knight; Pawns step sideways!",
+				},
+			)
+		)
+		state.board.set_tile(Vector2i(1, 2), ChaosEnums.TileState.DISAPPEARING_WARN, 4)
+		state.board.set_tile(Vector2i(4, 3), ChaosEnums.TileState.DISAPPEARING_WARN, 4)
 	elif match_index == 2:
-		title = "Match 2/3 — Collapsing Center & Fine Print (6x6)"
-		subtitle = "Center tiles will collapse! Catch Fine Print lies to steal them."
+		title = TranslationServer.translate("MATCH_2_TITLE")
+		subtitle = TranslationServer.translate("MATCH_2_SUB")
 		state = (
 			chess
 			. create_initial_state(
@@ -178,6 +195,14 @@ static func create_match_setup(
 				rng,
 			)
 		)
+		if perks.has(PERK_BACKWARD_MASTERY):
+			engine.attach_rule_to_state(
+				state, ChaosRulesMVP.RULE_BACKWARD_PAWNS, ChessConstants.WHITE, {"side_step": true}
+			)
+		else:
+			engine.attach_rule_to_state(
+				state, ChaosRulesMVP.RULE_BACKWARD_PAWNS, "", {"side_step": true}
+			)
 		engine.attach_rule_to_state(state, ChaosRulesMVP.RULE_DISAPPEARING_TILES)
 		(
 			engine
@@ -187,7 +212,7 @@ static func create_match_setup(
 				BossRulebreaker.BOSS_ID,
 				{
 					"clause_hidden": true,
-					"clause_text": "White Pawns gain Backward Step when Boss is caught!",
+					"clause_text": "White King leaps like Knight; Pawns step sideways!",
 				},
 			)
 		)
@@ -195,15 +220,17 @@ static func create_match_setup(
 			state.board.set_tile(Vector2i(2, 2), ChaosEnums.TileState.DISAPPEARING_WARN, 3)
 		state.board.set_tile(Vector2i(3, 3), ChaosEnums.TileState.DISAPPEARING_WARN, 3)
 	else:
-		title = "Match 3/3 — Final Showdown: The Rulebreaker (8x8)"
-		subtitle = "Full 8x8 Chess with all 3 Chaos Rules + your drafted perks!"
+		title = TranslationServer.translate("MATCH_3_TITLE")
+		subtitle = TranslationServer.translate("MATCH_3_SUB")
 		state = chess.create_initial_state({"match_id": "mvp_match_3"}, rng)
 		if perks.has(PERK_BACKWARD_MASTERY):
 			engine.attach_rule_to_state(
-				state, ChaosRulesMVP.RULE_BACKWARD_PAWNS, ChessConstants.WHITE
+				state, ChaosRulesMVP.RULE_BACKWARD_PAWNS, ChessConstants.WHITE, {"side_step": true}
 			)
 		else:
-			engine.attach_rule_to_state(state, ChaosRulesMVP.RULE_BACKWARD_PAWNS)
+			engine.attach_rule_to_state(
+				state, ChaosRulesMVP.RULE_BACKWARD_PAWNS, "", {"side_step": true}
+			)
 		engine.attach_rule_to_state(state, ChaosRulesMVP.RULE_DISAPPEARING_TILES)
 		(
 			engine
@@ -213,7 +240,7 @@ static func create_match_setup(
 				BossRulebreaker.BOSS_ID,
 				{
 					"clause_hidden": true,
-					"clause_text": "White Pawns gain Backward Step when Boss is caught!",
+					"clause_text": "White King leaps like Knight; Pawns step sideways!",
 				},
 			)
 		)
@@ -230,24 +257,24 @@ static func get_draft_options(after_match_index: int) -> Array[Dictionary]:
 		return [
 			{
 				"id": PERK_BONUS_TOKENS,
-				"title": "Token Reserve",
-				"desc": "Start future matches with +2 Challenge Tokens.",
+				"title": TranslationServer.translate("PERK_TOKEN_RESERVE_TITLE"),
+				"desc": TranslationServer.translate("PERK_TOKEN_RESERVE_DESC"),
 			},
 			{
 				"id": PERK_ANCHOR_CENTER,
-				"title": "Board Anchor",
-				"desc": "Protect a central contested tile from collapsing.",
+				"title": TranslationServer.translate("PERK_ANCHOR_TITLE"),
+				"desc": TranslationServer.translate("PERK_ANCHOR_DESC"),
 			},
 		]
 	return [
 		{
 			"id": PERK_BACKWARD_MASTERY,
-			"title": "Backward Mastery",
-			"desc": "Only YOUR Pawns can move backward in the Final Match!",
+			"title": TranslationServer.translate("PERK_BACKWARD_TITLE"),
+			"desc": TranslationServer.translate("PERK_BACKWARD_DESC"),
 		},
 		{
 			"id": PERK_BONUS_TOKENS,
-			"title": "Extra Scrutiny",
-			"desc": "Start the Final Match with +2 Challenge Tokens.",
+			"title": TranslationServer.translate("PERK_EXTRA_SCRUTINY_TITLE"),
+			"desc": TranslationServer.translate("PERK_EXTRA_SCRUTINY_DESC"),
 		},
 	]

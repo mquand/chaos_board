@@ -135,9 +135,23 @@ func _build_top_bar(parent: VBoxContainer) -> void:
 	hbox.add_child(_lbl_tokens)
 
 	var btn_restart := Button.new()
-	btn_restart.text = "Restart Match"
+	btn_restart.name = "BtnRestart"
+	btn_restart.text = tr("UI_RESTART_MATCH")
 	btn_restart.pressed.connect(func() -> void: _start_match(_match_index))
 	hbox.add_child(btn_restart)
+
+	var btn_lang := Button.new()
+	btn_lang.name = "BtnLang"
+	btn_lang.text = "VI" if TranslationServer.get_locale().begins_with("en") else "EN"
+	btn_lang.pressed.connect(
+		func() -> void:
+			var next_loc := "vi" if TranslationServer.get_locale().begins_with("en") else "en"
+			TranslationServer.set_locale(next_loc)
+			btn_lang.text = "VI" if next_loc == "en" else "EN"
+			_refresh_localized_static_ui()
+			_refresh_ui()
+	)
+	hbox.add_child(btn_lang)
 
 
 func _build_left_rail(parent: HBoxContainer) -> void:
@@ -149,7 +163,8 @@ func _build_left_rail(parent: HBoxContainer) -> void:
 	panel.add_child(vbox)
 
 	var hdr := Label.new()
-	hdr.text = "RULE INSPECTOR"
+	hdr.name = "RuleInspectorHeader"
+	hdr.text = tr("UI_RULE_INSPECTOR")
 	hdr.add_theme_font_size_override("font_size", 16)
 	hdr.add_theme_color_override("font_color", Color("#34d399"))
 	vbox.add_child(hdr)
@@ -192,12 +207,14 @@ func _build_right_rail(parent: HBoxContainer) -> void:
 	var boss_info := VBoxContainer.new()
 	boss_row.add_child(boss_info)
 	var b_name := Label.new()
-	b_name.text = "THE RULEBREAKER"
+	b_name.name = "BossNameLabel"
+	b_name.text = tr("UI_BOSS_NAME")
 	b_name.add_theme_font_size_override("font_size", 16)
 	b_name.add_theme_color_override("font_color", Color("#f87171"))
 	boss_info.add_child(b_name)
 	var b_sub := Label.new()
-	b_sub.text = "Boss AI — Bluff & Fine Print"
+	b_sub.name = "BossSubLabel"
+	b_sub.text = tr("UI_BOSS_SUB")
 	boss_info.add_child(b_sub)
 
 	_boss_claim_box = PanelContainer.new()
@@ -221,7 +238,8 @@ func _build_right_rail(parent: HBoxContainer) -> void:
 	claim_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	claim_hdr.add_child(claim_icon)
 	var claim_tag := Label.new()
-	claim_tag.text = "BOSS CLAIM (UNVERIFIED)"
+	claim_tag.name = "BossClaimTag"
+	claim_tag.text = tr("UI_BOSS_CLAIM_TAG")
 	claim_tag.add_theme_color_override("font_color", Color("#fca5a5"))
 	claim_hdr.add_child(claim_tag)
 
@@ -238,12 +256,12 @@ func _build_right_rail(parent: HBoxContainer) -> void:
 	btn_row.add_theme_constant_override("separation", 8)
 	c_vbox.add_child(btn_row)
 	_btn_challenge = Button.new()
-	_btn_challenge.text = "CHALLENGE! (1 Token)"
+	_btn_challenge.text = tr("UI_CHALLENGE_BTN")
 	_btn_challenge.pressed.connect(_on_challenge_pressed)
 	btn_row.add_child(_btn_challenge)
 
 	_btn_ignore = Button.new()
-	_btn_ignore.text = "Ignore"
+	_btn_ignore.text = tr("UI_IGNORE_BTN")
 	_btn_ignore.pressed.connect(_on_ignore_pressed)
 	btn_row.add_child(_btn_ignore)
 
@@ -253,7 +271,8 @@ func _build_right_rail(parent: HBoxContainer) -> void:
 	vbox.add_child(_lbl_verdict)
 
 	var log_hdr := Label.new()
-	log_hdr.text = "MATCH LOG"
+	log_hdr.name = "MatchLogHeader"
+	log_hdr.text = tr("UI_MATCH_LOG")
 	vbox.add_child(log_hdr)
 
 	_log_label = RichTextLabel.new()
@@ -320,33 +339,43 @@ func _show_title_screen() -> void:
 	var title_col := VBoxContainer.new()
 	row.add_child(title_col)
 	var h1 := Label.new()
-	h1.text = "CHAOS BOARD"
+	h1.text = tr("TITLE_GAME_NAME")
 	h1.add_theme_font_size_override("font_size", 28)
 	h1.add_theme_color_override("font_color", Color("#fbbf24"))
 	title_col.add_child(h1)
 	var tag := Label.new()
-	tag.text = "The rules are part of the battlefield."
+	tag.text = tr("TITLE_TAGLINE")
 	tag.add_theme_color_override("font_color", Color("#cbd5e1"))
 	title_col.add_child(tag)
 
 	var guide := Label.new()
 	guide.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	guide.text = (
-		"HOW TO PLAY (15s):\n"
-		+ "1. Play Chess — Cyan tiles show extra moves granted by Chaos Rules.\n"
-		+ "2. Watch collapsing tiles (3-2-1) and check the Rule Inspector.\n"
-		+ "3. When The Rulebreaker bluffs, hit CHALLENGE! to lock & steal their Fine Print."
-	)
+	guide.text = tr("TITLE_HOW_TO_PLAY")
 	_overlay_box.add_child(guide)
 
+	var btn_row := HBoxContainer.new()
+	btn_row.add_theme_constant_override("separation", 10)
 	var btn_start := Button.new()
-	btn_start.text = "START CHAOS RUN (3 Matches)"
+	btn_start.text = tr("TITLE_START_BTN")
 	btn_start.pressed.connect(
 		func() -> void:
 			_overlay.visible = false
 			_play_sfx("ui_click")
 	)
-	_overlay_box.add_child(btn_start)
+	btn_row.add_child(btn_start)
+	var btn_title_lang := Button.new()
+	var is_en: bool = TranslationServer.get_locale().begins_with("en")
+	btn_title_lang.text = "Tiếng Việt" if is_en else "English"
+	btn_title_lang.pressed.connect(
+		func() -> void:
+			var next_loc := "vi" if TranslationServer.get_locale().begins_with("en") else "en"
+			TranslationServer.set_locale(next_loc)
+			_refresh_localized_static_ui()
+			_refresh_ui()
+			_show_title_screen()
+	)
+	btn_row.add_child(btn_title_lang)
+	_overlay_box.add_child(btn_row)
 	_overlay.visible = true
 
 
@@ -368,7 +397,7 @@ func _start_match(idx: int) -> void:
 	_boss_portrait.texture = AssetCatalog.get_boss_portrait("neutral")
 	_boss_claim_box.visible = false
 	_log_label.clear()
-	_append_log("Started %s" % str(setup["title"]))
+	_append_log(tr("LOG_STARTED") % str(setup["title"]))
 
 	_rebuild_board_grid()
 	_refresh_ui()
@@ -431,13 +460,42 @@ func _make_pooled_tex(tex: Texture2D) -> TextureRect:
 	return tr
 
 
+func _refresh_localized_static_ui() -> void:
+	var btn_restart := find_child("BtnRestart", true, false) as Button
+	if btn_restart != null:
+		btn_restart.text = tr("UI_RESTART_MATCH")
+	var btn_lang := find_child("BtnLang", true, false) as Button
+	if btn_lang != null:
+		btn_lang.text = "VI" if TranslationServer.get_locale().begins_with("en") else "EN"
+	var rule_hdr := find_child("RuleInspectorHeader", true, false) as Label
+	if rule_hdr != null:
+		rule_hdr.text = tr("UI_RULE_INSPECTOR")
+	var b_name := find_child("BossNameLabel", true, false) as Label
+	if b_name != null:
+		b_name.text = tr("UI_BOSS_NAME")
+	var b_sub := find_child("BossSubLabel", true, false) as Label
+	if b_sub != null:
+		b_sub.text = tr("UI_BOSS_SUB")
+	var claim_tag := find_child("BossClaimTag", true, false) as Label
+	if claim_tag != null:
+		claim_tag.text = tr("UI_BOSS_CLAIM_TAG")
+	if _btn_challenge != null:
+		_btn_challenge.text = tr("UI_CHALLENGE_BTN")
+	if _btn_ignore != null:
+		_btn_ignore.text = tr("UI_IGNORE_BTN")
+	var log_hdr := find_child("MatchLogHeader", true, false) as Label
+	if log_hdr != null:
+		log_hdr.text = tr("UI_MATCH_LOG")
+	if _lbl_title != null:
+		_lbl_title.text = tr("MATCH_%d_TITLE" % _match_index)
+
+
 func _refresh_ui() -> void:
-	var actor_str: String = (
-		"YOUR TURN (White)"
+	_lbl_turn.text = (
+		(tr("UI_TURN_PLAYER") % [_state.turn_index])
 		if _state.current_actor == ChessConstants.WHITE
-		else ("BOSS THINKING..." if _bot_thinking else "BOSS TURN (Black)")
+		else (tr("UI_TURN_BOSS") % [_state.turn_index])
 	)
-	_lbl_turn.text = "Turn %d — %s" % [_state.turn_index, actor_str]
 	_lbl_tokens.text = (
 		"%d / %d"
 		% [
@@ -520,15 +578,32 @@ func _refresh_rule_inspector() -> void:
 		row.add_child(badge)
 
 		var title := Label.new()
-		var tag: String = " [STOLEN!]" if bool(r["stolen_by_player"]) else ""
-		title.text = "%s%s" % [str(r["display_name"]), tag]
+		var rule_id: String = str(r.get("rule_id", ""))
+		var localized_name: String = str(r["display_name"])
+		var localized_desc: String = str(r["description"])
+		if rule_id == ChaosRulesMVP.RULE_BACKWARD_PAWNS:
+			localized_name = tr("RULE_BACKWARD_PAWNS_NAME")
+			localized_desc = tr("RULE_BACKWARD_PAWNS_DESC")
+		elif rule_id == ChaosRulesMVP.RULE_DISAPPEARING_TILES:
+			localized_name = tr("RULE_DISAPPEARING_TILES_NAME")
+			localized_desc = tr("RULE_DISAPPEARING_TILES_DESC")
+		elif rule_id == ChaosRulesMVP.RULE_FINE_PRINT:
+			localized_name = tr("RULE_FINE_PRINT_NAME")
+			localized_desc = (
+				tr("RULE_FINE_PRINT_STOLEN_DESC")
+				if bool(r["stolen_by_player"])
+				else tr("RULE_FINE_PRINT_DESC")
+			)
+
+		var tag: String = tr("RULE_STOLEN_TAG") if bool(r["stolen_by_player"]) else ""
+		title.text = "%s%s" % [localized_name, tag]
 		if bool(r["stolen_by_player"]):
 			title.add_theme_color_override("font_color", Color("#22d3ee"))
 		row.add_child(title)
 		card.add_child(row)
 
 		var desc := Label.new()
-		desc.text = str(r["description"])
+		desc.text = localized_desc
 		desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		card.add_child(desc)
 		_rules_box.add_child(card)
@@ -566,6 +641,11 @@ func _compute_legal_targets_for_selected() -> void:
 	for c: Dictionary in cands:
 		if str(c["unit_id"]) != _selected_unit_id:
 			continue
+		if not str(c.get("source_rule", "")).is_empty():
+			var sim := _state.duplicate_for_sim()
+			_chess.apply_sim_move(sim, ChessConstants.WHITE, c)
+			if _chess.is_in_check(sim, ChessConstants.WHITE):
+				continue
 		var k: String = GridBoard.pos_key(c["to"])
 		if not _legal_targets.has(k):
 			_legal_targets[k] = []
@@ -589,14 +669,14 @@ func _submit_player_move(to_pos: Vector2i, promo: String = "") -> void:
 	_legal_targets.clear()
 
 	if res.status == ChaosEnums.ActionStatus.COMMITTED:
-		_handle_committed_events(res.committed_events, "You moved to %s" % str(to_pos))
+		_handle_committed_events(res.committed_events, tr("LOG_PLAYER_MOVED") % str(to_pos))
 		_refresh_ui()
 		if _state.phase == ChaosEnums.MatchPhase.MATCH_END:
 			_show_match_end_overlay()
 		else:
 			_begin_boss_turn()
 	else:
-		_lbl_verdict.text = "Rejected: %s" % res.reason_code
+		_lbl_verdict.text = tr("LOG_REJECTED") % res.reason_code
 		_refresh_ui()
 
 
@@ -608,7 +688,7 @@ func _begin_boss_turn() -> void:
 		_boss_portrait.texture = AssetCatalog.get_boss_portrait("bluff")
 		_boss_claim_box.visible = true
 		_lbl_boss_claim.text = prop.claim_text
-		_lbl_boss_tell.text = "Tell: %s" % prop.tell_hint
+		_lbl_boss_tell.text = tr("BOSS_TELL_FMT") % prop.tell_hint
 		_btn_challenge.disabled = ChallengeManager.get_tokens(_state) < 1
 		_play_sfx("rule_reveal")
 	else:
@@ -624,16 +704,18 @@ func _on_challenge_pressed() -> void:
 	var outcome: int = int(res["challenge_result"])
 	if outcome == ChaosEnums.ChallengeResult.SUCCESS:
 		_boss_portrait.texture = AssetCatalog.get_boss_portrait("caught")
-		var extra: String = " + STOLE FINE PRINT!" if bool(res["fine_print_stolen"]) else ""
-		_lbl_verdict.text = "CHALLENGE SUCCESS! Boss bluff locked 2 turns%s" % extra
-		_append_log("Challenge SUCCESS! (%s)" % _pending_proposal.verdict_reason)
-		_trigger_juice_banner("CAUGHT LYING!%s" % extra, Color("#10b981"))
+		var extra: String = tr("VERDICT_STOLE_FP") if bool(res["fine_print_stolen"]) else ""
+		var cracked_note: String = _crack_tile_under_boss_piece()
+		_lbl_verdict.text = "%s%s" % [tr("VERDICT_CHALLENGE_SUCCESS") % extra, cracked_note]
+		var log_ok: String = tr("LOG_CHALLENGE_SUCCESS")
+		_append_log("%s (%s)%s" % [log_ok, _pending_proposal.verdict_reason, cracked_note])
+		_trigger_juice_banner(tr("BANNER_CAUGHT") % extra, Color("#10b981"))
 		_shake_root()
 	else:
 		_boss_portrait.texture = AssetCatalog.get_boss_portrait("neutral")
-		_lbl_verdict.text = "Challenge FAILED (-1 Token). Claim was true."
-		_append_log("Challenge FAILED (-1 Token).")
-		_trigger_juice_banner("CLAIM WAS TRUE! (-1 Token)", Color("#ef4444"))
+		_lbl_verdict.text = tr("VERDICT_CHALLENGE_FAIL")
+		_append_log(tr("LOG_CHALLENGE_FAIL"))
+		_trigger_juice_banner(tr("BANNER_CLAIM_TRUE"), Color("#ef4444"))
 	_pending_proposal = null
 	_boss_claim_box.visible = false
 	_refresh_ui()
@@ -646,8 +728,8 @@ func _on_ignore_pressed() -> void:
 	var was_truthful: bool = _pending_proposal.is_truthful
 	_challenge_mgr.resolve_proposal(_state, _pending_proposal, false, _engine)
 	if not was_truthful:
-		_lbl_verdict.text = "Engine auto-rejected illegal Boss proposal (no Challenge bonus)."
-		_append_log("Engine blocked Boss proposal automatically.")
+		_lbl_verdict.text = tr("VERDICT_IGNORE_BLUFF")
+		_append_log(tr("LOG_ENGINE_BLOCKED"))
 	_pending_proposal = null
 	_boss_claim_box.visible = false
 	_boss_portrait.texture = AssetCatalog.get_boss_portrait("neutral")
@@ -678,11 +760,13 @@ func _on_bot_action_ready(req: ActionRequest) -> void:
 		_refresh_ui()
 		return
 	var effects: Array[Dictionary] = [{"type": ChaosRulesMVP.EFFECT_TICK_DISAPPEARING_TILES}]
+	if _state.turn_index % 2 == 0:
+		effects.append({"type": ChaosRulesMVP.EFFECT_SPAWN_DISAPPEARING_TILE, "countdown": 3})
 	var out: Dictionary = _coord.execute_action(_state, req, _chess, _engine, effects)
 	var res: ActionResult = out["result"]
 	_state = out["state"]
 	if res.status == ChaosEnums.ActionStatus.COMMITTED:
-		_handle_committed_events(res.committed_events, "Boss moved.")
+		_handle_committed_events(res.committed_events, tr("LOG_BOSS_MOVED"))
 	_refresh_ui()
 	if _state.phase == ChaosEnums.MatchPhase.MATCH_END:
 		_show_match_end_overlay()
@@ -760,11 +844,11 @@ func _shake_root() -> void:
 func _show_promotion_overlay() -> void:
 	_clear_overlay()
 	var lbl := Label.new()
-	lbl.text = "Choose Promotion:"
+	lbl.text = tr("PROMO_CHOOSE")
 	_overlay_box.add_child(lbl)
 	for p_type: String in ChessConstants.PROMOTION_TYPES:
 		var btn := Button.new()
-		btn.text = p_type.capitalize()
+		btn.text = tr("PROMO_%s" % p_type.to_upper())
 		btn.pressed.connect(
 			func() -> void:
 				_overlay.visible = false
@@ -779,16 +863,16 @@ func _show_match_end_overlay() -> void:
 	var won: bool = _state.winner_id == ChessConstants.WHITE
 	var lbl := Label.new()
 	if won:
-		lbl.text = "VICTORY! You defeated The Rulebreaker!"
+		lbl.text = tr("END_VICTORY")
 	elif _state.is_draw:
-		lbl.text = "DRAW (%s)" % _state.draw_reason
+		lbl.text = tr("END_DRAW") % _state.draw_reason
 	else:
-		lbl.text = "DEFEAT! The Rulebreaker wins."
+		lbl.text = tr("END_DEFEAT")
 	_overlay_box.add_child(lbl)
 
 	if won and _match_index < 3:
 		var draft_lbl := Label.new()
-		draft_lbl.text = "MINI-DRAFT: Choose 1 Perk for the next match:"
+		draft_lbl.text = tr("END_DRAFT_PROMPT")
 		_overlay_box.add_child(draft_lbl)
 		for opt: Dictionary in MvpEncounters.get_draft_options(_match_index):
 			var btn := Button.new()
@@ -801,7 +885,7 @@ func _show_match_end_overlay() -> void:
 			_overlay_box.add_child(btn)
 	else:
 		var btn_retry := Button.new()
-		btn_retry.text = "Play New Run (Match 1)" if won else "Retry Match"
+		btn_retry.text = tr("END_PLAY_NEW_RUN") if won else tr("END_RETRY_MATCH")
 		btn_retry.pressed.connect(
 			func() -> void:
 				if won:
@@ -821,6 +905,23 @@ func _clear_overlay() -> void:
 
 func _append_log(line: String) -> void:
 	_log_label.append_text("- %s\n" % line)
+
+
+func _crack_tile_under_boss_piece() -> String:
+	var best_unit: Unit = null
+	var keys: Array = _state.units.keys()
+	keys.sort()
+	for uid: String in keys:
+		var u: Unit = _state.units[uid] as Unit
+		if u.controller_id != ChessConstants.BLACK or u.unit_type == ChessConstants.KING:
+			continue
+		if _state.board.get_tile_state(u.pos) == ChaosEnums.TileState.NORMAL:
+			best_unit = u
+			break
+	if best_unit == null:
+		return ""
+	_state.board.set_tile(best_unit.pos, ChaosEnums.TileState.DISAPPEARING_WARN, 2)
+	return " " + (tr("VERDICT_CRACKED_TILE") % [best_unit.pos.x, best_unit.pos.y])
 
 
 func _play_sfx(sfx_name: String) -> void:

@@ -101,15 +101,23 @@ func test_challenge_fine_print_steals_benefit_and_locks_bluff() -> void:
 	# While bluff-locked, Boss cannot emit a new proposal
 	assert_null(boss.maybe_create_proposal(state, rng))
 
-	# Stolen Fine Print grants White Pawn backward movement!
+	# Stolen Fine Print grants White Pawn backward/sideways movement AND White King Knight-leap!
 	var cands: Array = engine.transform_candidates(
 		state, chess.generate_candidates(state, ChessConstants.WHITE)
 	)
 	var has_backward: bool = false
+	var has_side: bool = false
+	var has_king_leap: bool = false
 	for c: Dictionary in cands:
 		if str(c["unit_id"]) == "wp" and c["to"] == Vector2i(2, 4):
 			has_backward = true
+		elif str(c["unit_id"]) == "wp" and c["to"] == Vector2i(3, 3):
+			has_side = true
+		elif str(c["unit_id"]) == "wk" and c["to"] == Vector2i(3, 3):
+			has_king_leap = true
 	assert_true(has_backward)
+	assert_true(has_side)
+	assert_true(has_king_leap)
 
 
 func test_tactical_bot_selects_legal_move_deterministically() -> void:

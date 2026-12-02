@@ -1,0 +1,77 @@
+keys,en,vi
+UI_RESTART_MATCH,Restart Match,Chơi lại trận
+UI_RULE_INSPECTOR,RULE INSPECTOR,KIỂM TRA LUẬT
+UI_BOSS_NAME,THE RULEBREAKER,KẺ PHÁ LUẬT
+UI_BOSS_SUB,Boss AI — Bluff & Fine Print,Boss AI — Đòn gió & Điều khoản ẩn
+UI_BOSS_CLAIM_TAG,BOSS CLAIM (UNVERIFIED),TUYÊN BỐ CỦA BOSS (CHƯA KIỂM CHỨNG)
+UI_CHALLENGE_BTN,CHALLENGE! (1 Token),BẮT BÀI! (1 Token)
+UI_IGNORE_BTN,Ignore,Bỏ qua
+UI_MATCH_LOG,MATCH LOG,NHẬT KÝ TRẬN ĐẤU
+UI_TURN_PLAYER,Turn %d — YOUR TURN (White),Lượt %d — LƯỢT CỦA BẠN (Trắng)
+UI_TURN_BOSS,Turn %d — BOSS TURN (Black),Lượt %d — LƯỢT CỦA BOSS (Đen)
+UI_TOKENS_FMT,%d / 5,%d / 5
+TITLE_GAME_NAME,CHAOS BOARD,CHAOS BOARD
+TITLE_TAGLINE,The rules are part of the battlefield.,Luật chơi cũng là một phần của chiến trường.
+TITLE_HOW_TO_PLAY,"HOW TO PLAY (15s):\n1. Play Chess — Cyan tiles show extra moves granted by Chaos Rules.\n2. Watch collapsing tiles (3-2-1) and check the Rule Inspector.\n3. When The Rulebreaker bluffs, hit CHALLENGE! to lock & steal their Fine Print.","CÁCH CHƠI (15 giây):\n1. Chơi Cờ Vua — Ô màu xanh lam hiển thị nước đi thêm từ Chaos Rule.\n2. Quan sát các ô sắp sập (3-2-1) và theo dõi bảng Kiểm Tra Luật.\n3. Khi Kẻ Phá Luật nói dối, bấm BẮT BÀI! để khóa & cướp Điều khoản ẩn."
+TITLE_START_BTN,START CHAOS RUN (3 Matches),BẮT ĐẦU CHAOS RUN (3 Trận)
+MATCH_1_TITLE,Match 1/3 — The Rulebreaker's Warmup (6x6),Trận 1/3 — Khởi động cùng Kẻ Phá Luật (6x6)
+MATCH_1_SUB,Backward Pawns is active. Watch out for Boss bluffs!,Luật Tốt Đi Lùi đang bật. Coi chừng Boss tung đòn gió!
+MATCH_2_TITLE,Match 2/3 — Collapsing Center & Fine Print (6x6),Trận 2/3 — Trung Tâm Sụp Đổ & Điều Khoản Ẩn (6x6)
+MATCH_2_SUB,Center tiles will collapse! Catch Fine Print lies to steal them.,Các ô trung tâm sẽ sập! Hãy bắt bài lời nói dối Điều khoản ẩn để cướp lấy.
+MATCH_3_TITLE,Match 3/3 — Final Showdown: The Rulebreaker (8x8),Trận 3/3 — Chung Kết: Kẻ Phá Luật (8x8)
+MATCH_3_SUB,Full 8x8 Chess with all 3 Chaos Rules + your drafted perks!,Cờ Vua 8x8 đầy đủ với cả 3 Chaos Rule + các đặc quyền bạn đã chọn!
+RULE_STOLEN_TAG, [STOLEN!], [ĐÃ CƯỚP!]
+RULE_BACKWARD_PAWNS_NAME,Worker Pawns,Tốt Lính Thợ
+RULE_BACKWARD_PAWNS_DESC,Pawns may step 1 square backward or sideways onto empty tiles.,Tốt được đi lùi hoặc đi ngang 1 ô vào ô trống.
+RULE_DISAPPEARING_TILES_NAME,Collapsing Arena,Đấu Trường Sụp Đổ
+RULE_DISAPPEARING_TILES_DESC,"Tiles crack under pressure and collapse into Void (new cracks appear every 2 turns; Kings are protected).","Các ô nứt đếm ngược rồi sập thành Vực Thẳm (ô mới tự nứt mỗi 2 lượt; Vua được bảo vệ)."
+RULE_FINE_PRINT_NAME,Fine Print,Điều Khoản Ẩn
+RULE_FINE_PRINT_DESC,"Public clause with a hidden exploit. Catch the Boss lying to steal Royal Knight Leap (King) & Side-Step (Pawns)!","Điều khoản ẩn của Boss. Bắt bài khi Boss nói dối để cướp Nhảy Mã cho Vua & Đi Ngang cho Tốt!"
+RULE_FINE_PRINT_STOLEN_DESC,"STOLEN! Your White King leaps like a Knight (L-shape), and White Pawns step sideways & backward!","ĐÃ CƯỚP! Vua Trắng của bạn được nhảy chữ L như Mã, và Tốt Trắng đi ngang + đi lùi tự do!"
+BOSS_TELL_FMT,Tell: %s,Biểu hiện: %s
+BOSS_CLAIM_TRUE_DECREE,"By official decree, Chess Kings cannot be left in check!","Theo sắc lệnh chính thức, quân Vua không được phép đứng trong thế bị chiếu!"
+BOSS_CLAIM_TRUE_BACKWARD,"Active Rulebook check: Worker Pawns (backward step) IS legally enabled!","Kiểm tra Sổ Luật: Luật Tốt Lính Thợ (đi lùi) ĐANG bật hợp lệ!"
+BOSS_CLAIM_TRUE_VOID,"Active Rulebook check: Collapsing Arena IS active and deletes non-King units at 0!","Kiểm tra Sổ Luật: Đấu Trường Sụp Đổ ĐANG bật và sẽ xóa sổ quân thường ở mức 0!"
+BOSS_TELL_CALM,"Calm tone, no flickering seal.","Giọng điềm tĩnh, con dấu không hề rung lắc."
+BOSS_TELL_POKER,"Stone-cold poker face. Impossible to read.","Gương mặt lạnh như tiền, không thể đoán qua biểu hiện."
+BOSS_TELL_FAKE_NERVOUS,"Boss clears throat and glances nervously (could be bait!).","Boss hắng giọng liếc nhìn sổ luật (coi chừng đòn nhử!)."
+BOSS_CLAIM_FINE_PRINT,Fine Print Clause #4: My pieces are immune to captures this turn!,Điều khoản ẩn #4: Quân của ta miễn nhiễm bị ăn trong lượt này!
+BOSS_TELL_SMUG,Smug grin; wax seal flickers over the contract.,Cười tự đắc; con dấu sáp khẽ nhấp nháy trên bản hợp đồng.
+BOSS_CLAIM_BLUFF_TELEPORT,"Special Rule: My unit %s teleports straight to (%d, %d)!","Luật Đặc Biệt: Quân %s của ta dịch chuyển thẳng tới (%d, %d)!"
+BOSS_CLAIM_BLUFF_SIDE_CAPTURE,"Troll Decree: Black Pawns now capture sideways on Tuesdays!","Sắc Lệnh Troll: Tốt Đen được quyền ăn ngang vào thứ Ba!"
+BOSS_CLAIM_BLUFF_TUESDAY_BAN,"Hidden Clause: Your Queen is banned from the center columns!","Điều Khoản Chặn: Hậu của bạn bị cấm đứng ở các cột giữa!"
+BOSS_CLAIM_BLUFF_CASTLE_TAX,"Royal Tax: Any Rook standing still must pay 1 Pawn or forfeit!","Thuế Hoàng Gia: Xe đứng yên không đi phải nộp 1 Tốt hoặc mất lượt!"
+BOSS_TELL_NERVOUS,Boss avoids looking at the Rulebook.,Boss tránh nhìn vào Sổ Luật.
+VERDICT_CRACKED_TILE,(Ground cracked under (%d,%d)!),(Đất dưới (%d,%d) vừa nứt toác!)
+LOG_STARTED,Started %s,Đã bắt đầu %s
+LOG_PLAYER_MOVED,You moved to %s,Bạn đã đi tới %s
+LOG_BOSS_MOVED,Boss moved.,Boss đã đi nước mới.
+LOG_REJECTED,Rejected: %s,Bị từ chối: %s
+VERDICT_CHALLENGE_SUCCESS,CHALLENGE SUCCESS! Boss bluff locked 2 turns%s,BẮT BÀI THÀNH CÔNG! Boss bị khóa đòn gió 2 lượt%s
+VERDICT_STOLE_FP, + STOLE FINE PRINT!, + ĐÃ CƯỚP ĐIỀU KHOẢN ẨN!
+VERDICT_CHALLENGE_FAIL,Challenge FAILED (-1 Token). Claim was true.,Bắt bài THẤT BẠI (-1 Token). Tuyên bố là thật.
+VERDICT_IGNORE_BLUFF,Engine auto-rejected illegal Boss proposal (no Challenge bonus).,Hệ thống tự từ chối nước đi phạm luật của Boss (không có thưởng bắt bài).
+LOG_CHALLENGE_SUCCESS,Challenge SUCCESS!,Bắt bài THÀNH CÔNG!
+LOG_CHALLENGE_FAIL,Challenge FAILED (-1 Token).,Bắt bài THẤT BẠI (-1 Token).
+LOG_ENGINE_BLOCKED,Engine blocked Boss proposal automatically.,Hệ thống đã tự động chặn đề xuất phạm luật của Boss.
+BANNER_CAUGHT,CAUGHT LYING!%s,BẮT QUẢ TANG NÓI DỐI!%s
+BANNER_CLAIM_TRUE,CLAIM WAS TRUE! (-1 Token),TUYÊN BỐ LÀ THẬT! (-1 Token)
+PROMO_CHOOSE,Choose Promotion:,Chọn quân phong cấp:
+PROMO_QUEEN,Queen,Hậu
+PROMO_ROOK,Rook,Xe
+PROMO_BISHOP,Bishop,Tượng
+PROMO_KNIGHT,Knight,Mã
+END_VICTORY,VICTORY! You defeated The Rulebreaker!,CHIẾN THẮNG! Bạn đã đánh bại Kẻ Phá Luật!
+END_DRAW,DRAW (%s),HÒA (%s)
+END_DEFEAT,DEFEAT! The Rulebreaker wins.,THẤT BẠI! Kẻ Phá Luật đã thắng.
+END_DRAFT_PROMPT,MINI-DRAFT: Choose 1 Perk for the next match:,CHỌN ĐẶC QUYỀN: Chọn 1 Đặc quyền cho trận tiếp theo:
+END_PLAY_NEW_RUN,Play New Run (Match 1),Chơi lượt mới (Trận 1)
+END_RETRY_MATCH,Retry Match,Thử lại trận này
+PERK_TOKEN_RESERVE_TITLE,Token Reserve,Dự Trữ Token
+PERK_TOKEN_RESERVE_DESC,Start future matches with +2 Challenge Tokens.,Bắt đầu các trận sau với +2 Challenge Token.
+PERK_ANCHOR_TITLE,Board Anchor,Neo Bàn Cờ
+PERK_ANCHOR_DESC,Protect a central contested tile from collapsing.,Bảo vệ một ô tranh chấp ở trung tâm khỏi bị sập.
+PERK_BACKWARD_TITLE,Backward Mastery,Bậc Thầy Đi Lùi
+PERK_BACKWARD_DESC,Only YOUR Pawns can move backward in the Final Match!,Chỉ Tốt của BẠN mới được đi lùi ở Trận Chung Kết!
+PERK_EXTRA_SCRUTINY_TITLE,Extra Scrutiny,Soi Xét Kỹ Lưỡng
+PERK_EXTRA_SCRUTINY_DESC,Start the Final Match with +2 Challenge Tokens.,Bắt đầu Trận Chung Kết với +2 Challenge Token.

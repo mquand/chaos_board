@@ -6,6 +6,7 @@ const RULE_DISAPPEARING_TILES: String = "rule.chaos.board.disappearing_tiles"
 const RULE_FINE_PRINT: String = "rule.chaos.info.fine_print"
 
 const EFFECT_TICK_DISAPPEARING_TILES: String = "effect.board.tick_disappearing_tiles"
+const EFFECT_SPAWN_DISAPPEARING_TILE: String = "effect.board.spawn_disappearing_tile"
 
 
 static func register_all(engine: RuleEngine) -> void:
@@ -44,8 +45,11 @@ static func handle_effect(
 	effect: Dictionary,
 	_eq: EffectQueue,
 ) -> ChaosResult:
-	if str(effect.get("type", "")) == EFFECT_TICK_DISAPPEARING_TILES:
+	var eff_type: String = str(effect.get("type", ""))
+	if eff_type == EFFECT_TICK_DISAPPEARING_TILES:
 		_tick_disappearing_tiles(staged)
+	elif eff_type == EFFECT_SPAWN_DISAPPEARING_TILE:
+		_spawn_disappearing_tile(staged, int(effect.get("countdown", 3)))
 	return ChaosResult.success()
 
 
@@ -59,46 +63,20 @@ static func _transform_backward_pawns(
 	if not inst.owner_id.is_empty() and inst.owner_id != actor:
 		return out
 	var back_dir: int = 1 if actor == ChessConstants.WHITE else -1
+	var allow_side_step: bool = bool(inst.runtime_data.get("side_step", false))
+	var dirs: Array[Vector2i] = [Vector2i(0, back_dir)]
+	if allow_side_step:
+		dirs.append(Vector2i(-1, 0))
+		dirs.append(Vector2i(1, 0))
 	for unit: Unit in state.get_units_for_controller(actor):
 		if unit.unit_type != ChessConstants.PAWN:
 			continue
-		var target: Vector2i = unit.pos + Vector2i(0, back_dir)
-		if not state.board.is_walkable(target):
-			continue
-		if state.get_unit_at(target) != null:
-			continue
-		(
-			out
-			. append(
-				{
-					"unit_id": unit.id,
-					"from": unit.pos,
-					"to": target,
-					"capture_unit_id": "",
-					"promotion": "",
-					"source_rule": RULE_BACKWARD_PAWNS,
-				}
-			)
-		)
-	return out
-
-
-static func _transform_fine_print(
-	state: MatchState,
-	inst: RuleInstance,
-	candidates: Array,
-) -> Array:
-	# If the player caught the Boss lying and stole Fine Print, their Pawns gain backward step
-	# as a stolen counter-exploit!
-	var stolen: bool = bool(inst.runtime_data.get("stolen_by_player", false))
-	if not stolen or state.current_actor != ChessConstants.WHITE:
-		return candidates
-	var out: Array = candidates.duplicate(true)
-	for unit: Unit in state.get_units_for_controller(ChessConstants.WHITE):
-		if unit.unit_type != ChessConstants.PAWN:
-			continue
-		var target: Vector2i = unit.pos + Vector2i(0, 1)
-		if state.board.is_walkable(target) and state.get_unit_at(target) == null:
+		for d: Vector2i in dirs:
+			var target: Vector2i = unit.pos + d
+			if not state.board.is_walkable(target):
+				continue
+			if state.get_unit_at(target) != null:
+				continue
 			(
 				out
 				. append(
@@ -108,10 +86,80 @@ static func _transform_fine_print(
 						"to": target,
 						"capture_unit_id": "",
 						"promotion": "",
-						"source_rule": RULE_FINE_PRINT,
+						"source_rule": RULE_BACKWARD_PAWNS,
 					}
 				)
 			)
+	return out
+
+
+static func _transform_fine_print(
+	state: MatchState,
+	inst: RuleInstance,
+	candidates: Array,
+) -> Array:
+	# Stolen Fine Print grants a genuine rule-breaking counter-exploit:
+	# White Pawns gain Backward Step + Side-Step, and the White King gains Royal Knight Leap!
+	var stolen: bool = bool(inst.runtime_data.get("stolen_by_player", false))
+	if not stolen or state.current_actor != ChessConstants.WHITE:
+		return candidates
+	var out: Array = candidates.duplicate(true)
+	var existing: Dictionary = {}
+	for c: Dictionary in out:
+		var k: String = "%s:%s" % [str(c.get("unit_id", "")), GridBoard.pos_key(c["to"])]
+		existing[k] = true
+
+	for unit: Unit in state.get_units_for_controller(ChessConstants.WHITE):
+		if unit.unit_type == ChessConstants.PAWN:
+			for step: Vector2i in [Vector2i(0, 1), Vector2i(-1, 0), Vector2i(1, 0)]:
+				var target: Vector2i = unit.pos + step
+				if not state.board.is_walkable(target) or state.get_unit_at(target) != null:
+					continue
+				var key: String = "%s:%s" % [unit.id, GridBoard.pos_key(target)]
+				if existing.has(key):
+					continue
+				existing[key] = true
+				out.append(
+					{
+						"unit_id": unit.id,
+						"from": unit.pos,
+						"to": target,
+						"capture_unit_id": "",
+						"promotion": "",
+						"source_rule": RULE_FINE_PRINT,
+					}
+				)
+		elif unit.unit_type == ChessConstants.KING:
+			for jump: Vector2i in [
+				Vector2i(-2, -1),
+				Vector2i(-2, 1),
+				Vector2i(-1, -2),
+				Vector2i(-1, 2),
+				Vector2i(1, -2),
+				Vector2i(1, 2),
+				Vector2i(2, -1),
+				Vector2i(2, 1),
+			]:
+				var target: Vector2i = unit.pos + jump
+				if not state.board.is_walkable(target):
+					continue
+				var occ: Unit = state.get_unit_at(target)
+				if occ != null and occ.controller_id == ChessConstants.WHITE:
+					continue
+				var key: String = "%s:%s" % [unit.id, GridBoard.pos_key(target)]
+				if existing.has(key):
+					continue
+				existing[key] = true
+				out.append(
+					{
+						"unit_id": unit.id,
+						"from": unit.pos,
+						"to": target,
+						"capture_unit_id": occ.id if occ != null else "",
+						"promotion": "",
+						"source_rule": RULE_FINE_PRINT,
+					}
+				)
 	return out
 
 
@@ -158,3 +206,32 @@ static func _tick_disappearing_tiles(state: MatchState) -> void:
 				state.board.set_tile(pos, ChaosEnums.TileState.VOID, 0)
 		else:
 			state.board.set_tile(pos, ChaosEnums.TileState.DISAPPEARING_WARN, cd)
+
+
+static func _spawn_disappearing_tile(state: MatchState, countdown: int) -> void:
+	var warn_count: int = 0
+	var candidates: Array[Vector2i] = []
+	var keys: Array = state.board.tiles.keys()
+	keys.sort()
+	for key: String in keys:
+		var tile: Dictionary = state.board.tiles[key]
+		var st: int = int(tile.get("state", 0))
+		if st == ChaosEnums.TileState.DISAPPEARING_WARN:
+			warn_count += 1
+			continue
+		if st != ChaosEnums.TileState.NORMAL:
+			continue
+		var parts: PackedStringArray = key.split(",")
+		var pos := Vector2i(int(parts[0]), int(parts[1]))
+		var occ: Unit = state.get_unit_at(pos)
+		if occ != null and occ.unit_type == ChessConstants.KING:
+			continue
+		# Prefer contested inner tiles over back ranks
+		if pos.y > 0 and pos.y < state.board.height - 1:
+			candidates.append(pos)
+	if warn_count >= 2 or candidates.is_empty():
+		return
+	var pick_idx: int = (state.turn_index * 7 + state.state_version * 3) % candidates.size()
+	state.board.set_tile(
+		candidates[pick_idx], ChaosEnums.TileState.DISAPPEARING_WARN, maxi(countdown, 2)
+	)
