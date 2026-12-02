@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <clipPath id="boardClip">
+      <rect x="12" y="12" width="232" height="232" rx="36"/>
+    </clipPath>
+  </defs>
+
+  <!-- Outer frame -->
+  <rect x="12" y="12" width="232" height="232" rx="36" fill="#0f172a" stroke="#dc2626" stroke-width="6"/>
+
+  <!-- 2x2 Dark Chessboard backdrop -->
+  <g clip-path="url(#boardClip)">
+    <rect x="12" y="12" width="116" height="116" fill="#0f172a"/>
+    <rect x="128" y="12" width="116" height="116" fill="#1e293b"/>
+    <rect x="12" y="128" width="116" height="116" fill="#1e293b"/>
+    <rect x="128" y="128" width="116" height="116" fill="#0f172a"/>
+    <!-- Subtle crimson manipulation aura -->
+    <circle cx="128" cy="148" r="78" fill="#dc2626" fill-opacity="0.16"/>
+  </g>
+
+  <!-- Puppeteer Control Crossbar at top -->
+  <g transform="rotate(-8 128 48)">
+    <rect x="58" y="38" width="140" height="14" rx="7" fill="#f59e0b" stroke="#090d16" stroke-width="4"/>
+    <rect x="118" y="24" width="20" height="38" rx="6" fill="#fbbf24" stroke="#090d16" stroke-width="4"/>
+  </g>
+
+  <!-- Glowing Red Puppet Strings pulling King & Rules -->
+  <line x1="74" y1="56" x2="100" y2="118" stroke="#ef4444" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="128" y1="54" x2="128" y2="90" stroke="#ef4444" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="182" y1="46" x2="156" y2="122" stroke="#ef4444" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="188" y1="46" x2="194" y2="162" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="6 4" stroke-linecap="round"/>
+
+  <!-- Tilted Manipulated King Silhouette (Ivory + Gold Crown) -->
+  <g transform="rotate(9 128 158)">
+    <!-- Cross -->
+    <rect x="123" y="84" width="10" height="24" rx="3" fill="#fbbf24" stroke="#090d16" stroke-width="3"/>
+    <rect x="116" y="91" width="24" height="9" rx="3" fill="#fbbf24" stroke="#090d16" stroke-width="3"/>
+    <!-- Crown head -->
+    <path d="M98 126c0-14 13-24 30-24s30 10 30 24l-8 16h-44l-8-16z" fill="#f8fafc" stroke="#090d16" stroke-width="4.5" stroke-linejoin="round"/>
+    <!-- Body -->
+    <path d="M106 142h44l10 48H96l10-48z" fill="#e2e8f0" stroke="#090d16" stroke-width="4.5" stroke-linejoin="round"/>
+    <!-- Base -->
+    <rect x="86" y="190" width="84" height="18" rx="7" fill="#f8fafc" stroke="#090d16" stroke-width="4.5"/>
+    <!-- Glowing red eye-slit / manipulation mark -->
+    <polygon points="116,120 140,120 128,131" fill="#dc2626"/>
+  </g>
+
+  <!-- Bent/Cracked Rule Tag being pulled at bottom-right -->
+  <g transform="rotate(-14 192 178)">
+    <rect x="168" y="156" width="44" height="44" rx="8" fill="#dc2626" stroke="#fef2f2" stroke-width="3.5"/>
+    <path d="M180 170h20M180 179h14M180 188h18" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+</svg>
