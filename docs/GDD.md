@@ -4,25 +4,12 @@
 
 ## Trạng thái tài liệu
 
-- GDD v0.2: bản tổng quan thiết kế, trạng thái đề xuất; thông số cân bằng cần prototype/playtest.
-- Specifications 01–07: bản nháp đã soạn trong các phiên trước; cần rà soát đồng bộ trước khi xem là baseline triển khai.
-- Specification 08: Technical Architecture v0.1 draft; chưa được triển khai/kiểm chứng.
-- Specifications 09–22: chưa soạn đầy đủ.
+> **Quan trọng:** Để bắt đầu triển khai Phase 1 (Vertical Slice), xem [MVP_LOCK.md](MVP_LOCK.md) làm nguồn chuẩn phạm vi. Tài liệu này (GDD v0.2) giữ vai trò tầm nhìn tổng thể dài hạn; xem chỉ mục phân loại toàn bộ đặc tả tại [docs/README.md](README.md).
 
-## Cấu trúc tài liệu
-
-| ID | Tài liệu | Trạng thái |
-| --- | --- | --- |
-| GDD | Game Design Document v0.2 | Có nội dung đầy đủ |
-| 01 | Core Gameplay Specification | Draft |
-| 02 | Chess Module Specification | Draft |
-| 03 | Rule Engine Specification | Draft |
-| 04 | Chaos Rule Library Specification | Draft; cần audit đồng bộ ID/enum/priority |
-| 05 | Chaos & Hybrid Gameplay Specification | Draft |
-| 06 | Troll & Boss Gameplay Specification | Draft |
-| 07 | Game Mode & Roguelite Progression Specification | Draft |
-| 08 | Technical Architecture & Implementation Specification | v0.1 draft |
-| 09–22 | Các đặc tả mở rộng | Chưa soạn đầy đủ |
+- **GDD v0.2:** Tầm nhìn thiết kế tổng thể (nhiều game nền / mode mở rộng mang tính định hướng dài hạn).
+- **Specs `core/` (`01–12`, `21`, `22`, `32`):** Đặc tả kỹ thuật cốt lõi và các quyết định chuẩn hóa từ Audit 32.
+- **Specs `production/` (`13–20`, `23–26`, `30`, `31`):** Đặc tả sản xuất mở rộng cho Single-player.
+- **Specs `deferred/` (`27–29`):** Monetization, Release, Live Ops — tạm hoãn ngoài phạm vi hiện tại.
 
 ## Nguyên tắc thiết kế cần giữ
 
@@ -1106,66 +1093,66 @@ Bot MVP gồm:
 - Khoảng cách tới mục tiêu.
 - Khả năng ăn quân.
 
-[01 — Core Gameplay Specification](specs/01-core-gameplay.md)
+[01 — Core Gameplay Specification](specs/core/01-core-gameplay.md)
 
-[02 — Chess Module Specification](specs/02-chess-module.md)
+[02 — Chess Module Specification](specs/core/02-chess-module.md)
 
-[03 — Rule Engine Specification](specs/03-rule-engine.md)
+[03 — Rule Engine Specification](specs/core/03-rule-engine.md)
 
-[04 — Chaos Rule Library Specification](specs/04-chaos-rule-library.md)
+[04 — Chaos Rule Library Specification](specs/core/04-chaos-rule-library.md)
 
-[05 — Chaos & Hybrid Gameplay Specification](specs/05-chaos-and-hybrid-gameplay.md)
+[05 — Chaos & Hybrid Gameplay Specification](specs/core/05-chaos-and-hybrid-gameplay.md)
 
-[06 — Troll & Boss Gameplay Specification](specs/06-troll-and-boss-gameplay.md)
+[06 — Troll & Boss Gameplay Specification](specs/core/06-troll-and-boss-gameplay.md)
 
-[07 — Game Mode & Roguelite Progression Specification](specs/07-game-mode-and-roguelite-progression.md)
+[07 — Game Mode & Roguelite Progression Specification](specs/core/07-game-mode-and-roguelite-progression.md)
 
-[08 — Technical Architecture & Implementation Specification](specs/08-technical-architecture.md)
+[08 — Technical Architecture & Implementation Specification](specs/core/08-technical-architecture.md)
 
-[09 — UI/UX & Interaction Specification](specs/09-ui-ux-and-interaction.md)
+[09 — UI/UX & Interaction Specification](specs/core/09-ui-ux-and-interaction.md)
 
-[10 — AI & Bot Specification](specs/10-ai-and-bot.md)
+[10 — AI & Bot Specification](specs/core/10-ai-and-bot.md)
 
-[11 — Content & Data Specification](specs/11-content-and-data.md)
+[11 — Content & Data Specification](specs/core/11-content-and-data.md)
 
-[12 — QA, Testing & Validation Specification](specs/12-qa-testing-and-validation.md)
+[12 — QA, Testing & Validation Specification](specs/core/12-qa-testing-and-validation.md)
 
-[13 — Game Balance & Economy Specification](specs/13-game-balance-and-economy.md)
+[13 — Game Balance & Economy Specification](specs/production/13-game-balance-and-economy.md)
 
-[14 — Art & Visual Specification](specs/14-art-and-visual.md)
+[14 — Art & Visual Specification](specs/production/14-art-and-visual.md)
 
-[15 — Audio Specification](specs/15-audio.md)
+[15 — Audio Specification](specs/production/15-audio.md)
 
-[16 — Narrative & Worldbuilding Specification](specs/16-narrative-and-worldbuilding.md)
+[16 — Narrative & Worldbuilding Specification](specs/production/16-narrative-and-worldbuilding.md)
 
-[17 — Accessibility & Localization Specification](specs/17-accessibility-and-localization.md)
+[17 — Accessibility & Localization Specification](specs/production/17-accessibility-and-localization.md)
 
-[18 — Tutorial & Onboarding Specification](specs/18-tutorial-and-onboarding.md)
+[18 — Tutorial & Onboarding Specification](specs/production/18-tutorial-and-onboarding.md)
 
-[19 — Production Roadmap & Milestone Specification](specs/19-production-roadmap-and-milestone.md)
+[19 — Production Roadmap & Milestone Specification](specs/production/19-production-roadmap-and-milestone.md)
 
-[20 — Risk Management & Decision Log Specification](specs/20-risk-management-and-decision-log.md)
+[20 — Risk Management & Decision Log Specification](specs/production/20-risk-management-and-decision-log.md)
 
-[21 — Detailed Technical Implementation Plan](specs/21-detailed-technical-implementation-plan.md)
+[21 — Detailed Technical Implementation Plan](specs/core/21-detailed-technical-implementation-plan.md)
 
-[22 — API & Module Contract Specification](specs/22-api-and-module-contract.md)
+[22 — API & Module Contract Specification](specs/core/22-api-and-module-contract.md)
 
-[23 — Build, CI/CD & DevOps Specification](specs/23-build-cicd-and-devops.md)
+[23 — Build, CI/CD & DevOps Specification](specs/production/23-build-cicd-and-devops.md)
 
-[24 — Save Data & Migration Specification](specs/24-save-data-and-migration.md)
+[24 — Save Data & Migration Specification](specs/production/24-save-data-and-migration.md)
 
-[25 — Security & Anti-Cheat Specification](specs/25-security-and-anti-cheat.md)
+[25 — Security & Anti-Cheat Specification](specs/production/25-security-and-anti-cheat.md)
 
-[26 — Performance & Platform Requirements Specification](specs/26-performance-and-platform-requirements.md)
+[26 — Performance & Platform Requirements Specification](specs/production/26-performance-and-platform-requirements.md)
 
-[27 — Monetization & DLC Specification](specs/27-monetization-and-dlc.md)
+[27 — Monetization & DLC Specification](specs/deferred/27-monetization-and-dlc.md)
 
-[28 — Release & Distribution Specification](specs/28-release-and-distribution.md)
+[28 — Release & Distribution Specification](specs/deferred/28-release-and-distribution.md)
 
-[29 — Live Operations & Post-Launch Support Specification](specs/29-live-operations-and-post-launch-support.md)
+[29 — Live Operations & Post-Launch Support Specification](specs/deferred/29-live-operations-and-post-launch-support.md)
 
-[30 — Production Asset Inventory Specification](specs/30-production-asset-inventory.md)
+[30 — Production Asset Inventory Specification](specs/production/30-production-asset-inventory.md)
 
-[31 — Test Plan & Test Case Catalog](specs/31-test-plan-and-test-case-catalog.md)
+[31 — Test Plan & Test Case Catalog](specs/production/31-test-plan-and-test-case-catalog.md)
 
-[32 — Cross-Document Technical Audit & Canonical Decisions](specs/32-cross-document-technical-audit.md)
+[32 — Cross-Document Technical Audit & Canonical Decisions](specs/core/32-cross-document-technical-audit.md)
