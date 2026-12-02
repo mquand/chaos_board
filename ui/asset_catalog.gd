@@ -32,6 +32,10 @@ static func get_ui_texture(name: String) -> Texture2D:
 	return load("res://assets/ui/%s.svg" % name) as Texture2D
 
 
+static func get_key_art() -> Texture2D:
+	return load("res://assets/ui/key_art_banner.jpg") as Texture2D
+
+
 static func get_boss_portrait(mood: String) -> Texture2D:
 	return load("res://assets/bosses/rulebreaker/portrait_%s.svg" % mood) as Texture2D
 

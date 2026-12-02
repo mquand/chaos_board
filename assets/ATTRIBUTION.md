@@ -18,6 +18,7 @@ Tuân thủ [30 — Production Asset Inventory Specification](../docs/specs/prod
 - **Tạo nội bộ cho CHAOS BOARD:**
   - `assets/board/*.svg`: `marker_legal_move.svg`, `marker_capture.svg`, `marker_selected.svg`, `tile_disappearing_warn.svg`, `tile_void.svg`.
   - `assets/ui/*.svg`: `badge_active_rule.svg`, `badge_boss_claim.svg`, `badge_clue.svg`, `token_challenge.svg`, `rule_backward_pawns.svg`, `rule_disappearing_tiles.svg`, `rule_fine_print.svg`.
+  - `assets/ui/key_art_banner.jpg`: Key Art màn hình Title (*The Rulebreaker* & Chaos Board).
   - `assets/bosses/rulebreaker/*.svg`: `portrait_neutral.svg`, `portrait_bluff.svg`, `portrait_caught.svg` (starter vector portraits cho *The Rulebreaker* để playtest UI trước khi nâng cấp sang art thương mại).
 - **License:** Thuộc bản quyền dự án CHAOS BOARD.
 - **Trạng thái:** INTEGRATED (Prototype / Vertical Slice).

@@ -298,6 +298,13 @@ func _build_juice_banner() -> void:
 
 func _show_title_screen() -> void:
 	_clear_overlay()
+	var banner := TextureRect.new()
+	banner.texture = AssetCatalog.get_key_art()
+	banner.custom_minimum_size = Vector2(520, 260)
+	banner.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	banner.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	_overlay_box.add_child(banner)
+
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 16)
 	_overlay_box.add_child(row)
