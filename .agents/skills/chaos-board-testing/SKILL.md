@@ -1,11 +1,11 @@
 ---
 name: chaos-board-testing
-description: Write and run GUT (Godot Unit Test v9.4.0) unit, integration, invariant, and determinism tests for CHAOS BOARD. Use when implementing or reviewing any module, rule, transaction, challenge, or bot code under core/, modules/, systems/, or tests/.
+description: Write and run GUT (Godot Unit Test v9.7.1) unit, integration, invariant, and determinism tests for CHAOS BOARD. Use when implementing or reviewing any module, rule, transaction, challenge, or bot code under core/, modules/, systems/, or tests/.
 ---
 
 # CHAOS BOARD Testing with GUT
 
-This project uses **GUT v9.4.0** (Godot 4.3–4.4 compatible, `res://addons/gut/`) configured via `res://.gutconfig.json`.
+This project uses **GUT v9.7.1** (Godot 4.7.x compatible, `res://addons/gut/`) configured via `res://.gutconfig.json`.
 
 ## Running Tests (on a machine with Godot 4.3+ or in CI)
 

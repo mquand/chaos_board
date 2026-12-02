@@ -6,7 +6,7 @@ Tài liệu này là hướng dẫn bắt buộc dành cho mọi AI agent (Antig
 
 ## 1. Trạng thái hiện tại & Nguồn chân lý (Source of Truth)
 
-- **Stack:** Godot 4 (`4.3+`) + GDScript, nền tảng ưu tiên PC desktop (`1280x720`).
+- **Stack:** Godot 4 (`4.7+`) + GDScript, nền tảng ưu tiên PC desktop (`1280x720`, Windows/cross-platform).
 - **Trạng thái repo:** Đã có cấu trúc thư mục Godot 4 (`project.godot`, `core/`, `modules/`, `content/`, `systems/`, `ui/`, `tests/`) và bộ tài liệu thiết kế tại `docs/`. Chưa có code gameplay được triển khai trừ khi thấy file `.gd` thực tế trong repo.
 - **Thứ tự ưu tiên đọc tài liệu trước khi code:**
   1. [docs/MVP_LOCK.md](docs/MVP_LOCK.md) — **Phạm vi khóa cứng cho Phase 1 (Vertical Slice).** Mọi task code hiện tại phải bám file này.
@@ -122,7 +122,7 @@ Làm tuần tự theo **3 cột mốc** trong [docs/MVP_LOCK.md](docs/MVP_LOCK.m
 **Checklist & Tooling tích hợp sẵn trong repo:**
 - **Skills (`.agents/skills/`):** `godot-gdscript` (GDScript 2.0 static typing + style guide), `godot-4-api-pitfalls` (tránh nhầm API Godot 3), `godot-signals`, `godot-control-layout`, `godot-scene-organization`, và `chaos-board-testing`.
 - **Rules (`.agents/rules/`):** [chaos-board-gdscript.md](.agents/rules/chaos-board-gdscript.md).
-- **Test Framework:** `GUT v9.4.0` (tương thích Godot 4.3–4.4) đã cài tại `addons/gut/` (cấu hình trong `.gutconfig.json`). Viết test kế thừa `GutTest` trong `tests/unit/` và `tests/integration/`.
+- **Test Framework:** `GUT v9.7.1` (tương thích Godot 4.7.x) đã cài tại `addons/gut/` (cấu hình trong `.gutconfig.json`). Viết test kế thừa `GutTest` trong `tests/unit/` và `tests/integration/`.
 - **Chạy kiểm thử theo môi trường:**
   - **Máy có cài Godot:** Chạy trực tiếp trên máy bằng `./scripts/run_tests.sh` (hoặc mở GUT panel trong Godot Editor).
   - **Máy không cài Godot:** Push lên GitHub để GitHub Actions (`.github/workflows/ci.yml`) tự chạy docs check, `gdformat --check`, `gdlint`, và `godot --headless` GUT tests.
