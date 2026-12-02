@@ -1,0 +1,108 @@
+class_name ChaosEnums
+extends RefCounted
+
+enum RuleTier {
+	BASE,
+	VARIANT,
+	CHAOS,
+}
+
+enum Visibility {
+	PUBLIC,
+	HIDDEN,
+	DISCOVERED,
+	OWNER_ONLY,
+}
+
+enum DurationType {
+	INSTANT,
+	UNTIL_END_OF_TURN,
+	TURN_COUNT,
+	PERMANENT,
+	CONDITION,
+}
+
+enum StackPolicy {
+	UNIQUE,
+	REFRESH,
+	ADD_DURATION,
+	STACK_LIMITED,
+}
+
+enum ConflictPolicy {
+	REJECT,
+	OVERRIDE_BY_PRIORITY,
+	MERGE,
+	COEXIST,
+}
+
+enum ActionStatus {
+	REQUESTED,
+	PENDING,
+	COMMITTED,
+	REJECTED,
+	ABORTED,
+}
+
+enum ContentStatus {
+	DRAFT,
+	REVIEW,
+	APPROVED,
+	DEPRECATED,
+	RETIRED,
+}
+
+enum MatchPhase {
+	SETUP,
+	BRIEFING,
+	MATCH_START,
+	TURN_START,
+	ACTION_WINDOW,
+	RESOLUTION,
+	TURN_END,
+	OBJECTIVE_CHECK,
+	MATCH_END,
+}
+
+enum ProposalStatus {
+	PENDING,
+	CHALLENGED,
+	ACCEPTED,
+	REJECTED,
+	EXPIRED,
+}
+
+enum ChallengeResult {
+	NONE,
+	SUCCESS,
+	FAILURE,
+	EXPIRED,
+}
+
+enum EffectExecutionStatus {
+	QUEUED,
+	APPLIED,
+	SKIPPED,
+	FAILED,
+}
+
+enum RuleInstanceLifecycle {
+	REGISTERED,
+	ELIGIBLE,
+	ACTIVE,
+	SUSPENDED,
+	EXPIRED,
+	REMOVED,
+}
+
+enum TileState {
+	NORMAL,
+	DISAPPEARING_WARN,
+	VOID,
+}
+
+const PRIORITY_SAFETY: int = 100
+const PRIORITY_SYSTEM: int = 80
+const PRIORITY_BASE_VARIANT: int = 60
+const PRIORITY_CHAOS: int = 40
+const PRIORITY_PRESENTATION: int = 20
