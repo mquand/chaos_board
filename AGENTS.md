@@ -119,8 +119,12 @@ Làm tuần tự theo **3 cột mốc** trong [docs/MVP_LOCK.md](docs/MVP_LOCK.m
 2. **Mốc 2:** `core/rules/` + 3 Chaos Rules + pairwise conflict tests → `systems/challenge/` + `boss.rulebreaker` + Bot 2-ply tactical check.
 3. **Mốc 3:** Minimal Match UI (`ui/`) + 3-Match Vertical Slice playable.
 
-**Checklist bắt buộc cho mọi PR / thay đổi code:**
+**Checklist & Tooling tích hợp sẵn trong repo:**
+- **Skills (`.agents/skills/`):** `godot-gdscript` (GDScript 2.0 static typing + style guide), `godot-4-api-pitfalls` (tránh nhầm API Godot 3), `godot-signals`, `godot-control-layout`, `godot-scene-organization`, và `chaos-board-testing`.
+- **Rules (`.agents/rules/`):** [chaos-board-gdscript.md](.agents/rules/chaos-board-gdscript.md).
+- **Test Framework:** `GUT v9.6.1` đã cài tại `addons/gut/` (cấu hình trong `.gutconfig.json`). Viết test kế thừa `GutTest` trong `tests/unit/` và `tests/integration/`.
+- **Lint & CI:** Cấu hình `gdtoolkit` (`.gdlintrc`) và GitHub Actions (`.github/workflows/ci.yml`) tự động chạy docs check, `gdformat --check`, `gdlint`, và `godot --headless` GUT tests mỗi lần push lên `main`.
 - Không xóa `.gitkeep` ở thư mục đang còn trống; chỉ xóa khi đã có file code thật bên trong.
 - Mọi Rule mới phải tách `RuleDefinition` (immutable) khỏi `RuleInstance` (mutable runtime) và có unit test độc lập + interaction test.
 - Mọi bug logic phải kèm regression test fixture.
-- Chỉ báo cáo test PASS khi đã **thực sự chạy được test runner trên máy có Godot** và quan sát kết quả pass sau lần sửa cuối; nếu môi trường hiện tại không có `godot` binary, phải nêu rõ là **chưa chạy kiểm chứng runtime**.
+- Chỉ báo cáo test PASS khi đã **thực sự chạy được test runner trên máy có Godot hoặc trên CI** và quan sát kết quả pass sau lần sửa cuối; nếu môi trường hiện tại không có `godot` binary, phải nêu rõ là **chưa chạy kiểm chứng runtime**.

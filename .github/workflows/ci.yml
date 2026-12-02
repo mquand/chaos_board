@@ -1,0 +1,82 @@
+name: CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+permissions:
+  contents: read
+
+jobs:
+  docs-check:
+    name: Verify Markdown Links
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check local links in docs & guides
+        run: |
+          python3 - << 'EOF'
+          import os, re, urllib.parse
+          roots = ["README.md", "AGENTS.md", "docs/README.md", "docs/MVP_LOCK.md", "docs/GDD.md"]
+          for rel in roots:
+              base = os.path.dirname(os.path.abspath(rel))
+              with open(rel, encoding="utf-8") as f:
+                  text = f.read()
+              links = re.findall(r"\[([^\]]+)\]\(([^)]+)\)", text)
+              missing = [
+                  t for _, t in links
+                  if not t.startswith("http") and not os.path.exists(os.path.join(base, urllib.parse.unquote(t)))
+              ]
+              print(f"{rel}: {len(links)} links, missing={len(missing)}")
+              assert not missing, f"Broken links in {rel}: {missing}"
+          EOF
+
+  gdscript-lint:
+    name: GDScript Lint & Format
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install gdtoolkit
+        run: pip install "gdtoolkit==4.*"
+
+      - name: Check GDScript formatting
+        run: |
+          if find core modules content systems ui tests -name "*.gd" | grep -q .; then
+            gdformat --check core modules content systems ui tests
+          else
+            echo "No .gd files yet outside tests/."
+          fi
+
+      - name: Run gdlint
+        run: gdlint core modules content systems ui tests
+
+  godot-tests:
+    name: Run GUT Headless Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Godot 4.3.0
+        uses: firebelley/gh-action-setup-godot@v3
+        with:
+          version: 4.3.0
+          use-dotnet: false
+
+      - name: Import Godot project
+        run: godot --headless --path . --import || true
+
+      - name: Run GUT test suite
+        run: godot --headless --path . -s addons/gut/gut_cmdln.gd -gconfig=res://.gutconfig.json -gexit

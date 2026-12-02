@@ -1,0 +1,8 @@
+excluded_directories: !!set
+  .git: null
+  .godot: null
+  .agents: null
+  addons: null
+  docs: null
+max-line-length: 100
+disable: []
