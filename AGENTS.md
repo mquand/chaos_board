@@ -25,9 +25,9 @@ Chỉ triển khai những gì nằm trong [docs/MVP_LOCK.md](docs/MVP_LOCK.md):
   - `rule.chaos.chess.backward_pawns`
   - `rule.chaos.board.disappearing_tiles`
   - `rule.chaos.info.fine_print`
-- **1 Boss:** `boss.rulebreaker` (*The Rulebreaker*).
+- **1 Boss:** `boss.rulebreaker` (*The Rulebreaker*) xuất hiện xuyên suốt 3 trận.
 - **AI Bot:** Legal candidate generator + 2-ply tactical check + personality parameters.
-- **Loop chơi thử:** 3 trận tuyến tính (2 Skirmish + 1 Boss).
+- **Loop chơi thử:** 3 trận có Mini-Draft (chọn 1 trong 2 đặc quyền giữa trận) + cơ chế cướp ngoại lệ `Fine Print` khi Challenge đúng.
 
 **Cấm tự ý code các phần ngoài MVP nếu user chưa yêu cầu:**
 - Đa tô-pô (`Track Graph`, `Region Graph`, `Tile Map`, `Layered Board`), Xiangqi/Shogi/Ludo/Go.

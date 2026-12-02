@@ -23,10 +23,15 @@ Chứng minh vòng lặp cốt lõi của **CHAOS BOARD** có vui, dễ hiểu v
   1. `rule.chaos.chess.backward_pawns` (*Movement*): Tốt được đi lùi 1 ô trống; không ăn quân lùi; không dùng cho nước phong cấp; vẫn kiểm tra King safety.
   2. `rule.chaos.board.disappearing_tiles` (*Board*): Ô đánh dấu đếm ngược và biến mất sau `N` lượt (có telegraph trước). Định nghĩa rõ: không làm biến mất ô đang có Vua hoặc gây trạng thái bất hợp lệ; quân bị loại xử lý deterministic.
   3. `rule.chaos.info.fine_print` (*Information / Troll*): Một luật công khai kèm 1 ngoại lệ ẩn (`HIDDEN`) nằm sẵn trong authoritative ruleset; Boss có thể tuyên bố sai về điều khoản này.
-- **1 Boss:** `boss.rulebreaker` (*The Rulebreaker*) — scripted bluff/proposal policy + observable behavior memory.
+- **1 Boss:** `boss.rulebreaker` (*The Rulebreaker*) — xuất hiện xuyên suốt cả 3 trận (từ vai trò trọng tài lươn/bluff nhẹ ở Trận 1 đến đối đầu toàn lực ở Trận 3) với scripted bluff/proposal policy + observable behavior memory.
 - **Bot AI:** Legal candidate generator + **2-ply tactical check** (tránh tự thí quân lớn / sót chiếu hết 1 nước) + personality parameters (không dùng LLM).
-- **Challenge Loop & Economy hoàn chỉnh.**
-- **Chuỗi chơi thử (Vertical Slice Loop):** 3 trận tuyến tính (2 trận Skirmish bàn rút gọn/midgame + 1 trận Boss *The Rulebreaker* trên bàn 8×8).
+- **Challenge Loop & Economy hoàn chỉnh (bao gồm cơ chế Cướp ngoại lệ `Fine Print`).**
+- **Chuỗi chơi thử (Vertical Slice Loop — 3 trận có lựa chọn build):**
+  - **Trận 1 (Skirmish Handcrafted 6×6):** Thế cờ giao tranh sớm + `Backward Pawns` + *The Rulebreaker* tung 1 `False Claim` lộ liễu để người chơi nếm mùi Challenge ngay lượt đầu.
+  - **Mini-Draft sau trận (chọn 1 trong 2 đặc quyền):** Màn hình chọn nhanh 1 modifier cho trận sau (vd: mở khóa `Backward Pawns` lợi thế hơn, `+2 Challenge Tokens`, hoặc khóa bảo hộ 1 ô trung tâm không sập).
+  - **Trận 2 (Skirmish Handcrafted 6×6):** `Disappearing Tiles` đặt chủ đích tại các ô trung tâm/trọng yếu + `Fine Print` giấu ngoại lệ.
+  - **Mini-Draft sau trận 2 (chọn 1 trong 2 đặc quyền).**
+  - **Trận 3 (Final Boss 8×8 / Showdown):** Đối đầu trực diện *The Rulebreaker* với đủ 3 Chaos Rules + đặc quyền đã draft.
 - **Kiến trúc lõi:** Action Pipeline tách biệt Proposal Track, Deep-copy Staged Transaction, Deterministic Seeded RNG tách domain, State Hash & Replay Log.
 
 ### ❌ Ngoài phạm vi MVP (Hoãn / Không làm trong Phase 1)
@@ -70,6 +75,7 @@ Chứng minh vòng lặp cốt lõi của **CHAOS BOARD** có vui, dễ hiểu v
   - **Nếu Challenge ĐÚNG (bắt được nói dối / nước đi láo):**
     - Hoàn lại 1 Token đã đặt **+ thưởng +1 Token** (tối đa tới cap).
     - Hủy proposal/tuyên bố sai, lật `HIDDEN` clause/rule liên quan sang `DISCOVERED` (nếu có).
+    - **Cướp ngoại lệ (`Fine Print` Flip):** Nếu bắt trúng `Fine Print` của Boss, người chơi được quyền **áp dụng ngoại lệ đó có lợi cho phe mình** trong phần còn lại của trận (*gậy ông đập lưng ông*).
     - **Phạt Boss:** Boss mất quyền tung Bluff/Proposal trong 2 lượt tiếp theo và chịu bất lợi chiến thuật nhẹ theo encounter (vd: mất tempo/công cụ).
   - **Nếu Challenge SAI (Boss nói thật / nước đi hợp lệ):**
     - Mất 1 Token đã dùng.
@@ -92,5 +98,5 @@ Chứng minh vòng lặp cốt lõi của **CHAOS BOARD** có vui, dễ hiểu v
    - `core/rules/` + 3 Chaos Rules + Pairwise interaction tests.
    - `systems/challenge/` + `boss.rulebreaker` + Bot 2-ply tactical check.
 3. **Mốc 3 — Vertical Slice UI & Playtest:**
-   - Match Screen tối thiểu (bàn cờ 6×6 / 8×8, chọn quân, highlight nước hợp lệ từ Core, Rule Inspector phân biệt *Active Rule / Boss Claim / Clue*, Challenge Window).
-   - Chuỗi 3 trận mẫu → Playtest 3–5 người để đo thời lượng trận, mức độ dễ hiểu và cảm giác khi dùng Challenge.
+   - Match Screen tối thiểu (bàn cờ 6×6 / 8×8, chọn quân, highlight nước hợp lệ từ Core, Rule Inspector phân biệt *Active Rule / Boss Claim / Clue*, Challenge Window) + màn chọn **Mini-Draft 1-trong-2** giữa các trận.
+   - Chuỗi 3 trận mẫu có *The Rulebreaker* đồng hành từ Trận 1 & ô sập đặt tại vùng giao tranh trung tâm → Playtest 3–5 người để đo thời lượng trận, mức độ dễ hiểu và cảm giác khi dùng Challenge.
