@@ -1,77 +1,137 @@
 keys,en,vi
-UI_RESTART_MATCH,Restart Match,Chơi lại trận
-UI_RULE_INSPECTOR,RULE INSPECTOR,KIỂM TRA LUẬT
+UI_RESTART_MATCH,Restart Run,Chơi lại Run
+UI_RULE_INSPECTOR,BUILD & CHAOS RULES,LÕI BUILD & LUẬT HỖN LOẠN
 UI_BOSS_NAME,THE RULEBREAKER,KẺ PHÁ LUẬT
-UI_BOSS_SUB,Boss AI — Bluff & Fine Print,Boss AI — Đòn gió & Điều khoản ẩn
-UI_BOSS_CLAIM_TAG,BOSS CLAIM (UNVERIFIED),TUYÊN BỐ CỦA BOSS (CHƯA KIỂM CHỨNG)
-UI_CHALLENGE_BTN,CHALLENGE! (1 Token),BẮT BÀI! (1 Token)
-UI_IGNORE_BTN,Ignore,Bỏ qua
+UI_BOSS_SUB,Boss AI — Real Cheats & Traps,Boss AI — Gian lận thật & Gài bẫy
+UI_BOSS_CLAIM_TAG,BOSS ACTION / CLAIM!,HÀNH ĐỘNG / TUYÊN BỐ CỦA BOSS!
+UI_CHALLENGE_BTN,OBJECTION! (1 Token),BẮT QUẢ TANG! (1 Token)
+UI_IGNORE_BTN,Accept / Ignore,Bỏ qua
 UI_MATCH_LOG,MATCH LOG,NHẬT KÝ TRẬN ĐẤU
-UI_TURN_PLAYER,Turn %d — YOUR TURN (White),Lượt %d — LƯỢT CỦA BẠN (Trắng)
-UI_TURN_BOSS,Turn %d — BOSS TURN (Black),Lượt %d — LƯỢT CỦA BOSS (Đen)
-UI_TOKENS_FMT,%d / 5,%d / 5
-TITLE_GAME_NAME,CHAOS BOARD,CHAOS BOARD
-TITLE_TAGLINE,The rules are part of the battlefield.,Luật chơi cũng là một phần của chiến trường.
-TITLE_HOW_TO_PLAY,"HOW TO PLAY (15s):\n1. Play Chess — Cyan tiles show extra moves granted by Chaos Rules.\n2. Watch collapsing tiles (3-2-1) and check the Rule Inspector.\n3. When The Rulebreaker bluffs, hit CHALLENGE! to lock & steal their Fine Print.","CÁCH CHƠI (15 giây):\n1. Chơi Cờ Vua — Ô màu xanh lam hiển thị nước đi thêm từ Chaos Rule.\n2. Quan sát các ô sắp sập (3-2-1) và theo dõi bảng Kiểm Tra Luật.\n3. Khi Kẻ Phá Luật nói dối, bấm BẮT BÀI! để khóa & cướp Điều khoản ẩn."
-TITLE_START_BTN,START CHAOS RUN (3 Matches),BẮT ĐẦU CHAOS RUN (3 Trận)
-MATCH_1_TITLE,Match 1/3 — The Rulebreaker's Warmup (6x6),Trận 1/3 — Khởi động cùng Kẻ Phá Luật (6x6)
-MATCH_1_SUB,Backward Pawns is active. Watch out for Boss bluffs!,Luật Tốt Đi Lùi đang bật. Coi chừng Boss tung đòn gió!
-MATCH_2_TITLE,Match 2/3 — Collapsing Center & Fine Print (6x6),Trận 2/3 — Trung Tâm Sụp Đổ & Điều Khoản Ẩn (6x6)
-MATCH_2_SUB,Center tiles will collapse! Catch Fine Print lies to steal them.,Các ô trung tâm sẽ sập! Hãy bắt bài lời nói dối Điều khoản ẩn để cướp lấy.
-MATCH_3_TITLE,Match 3/3 — Final Showdown: The Rulebreaker (8x8),Trận 3/3 — Chung Kết: Kẻ Phá Luật (8x8)
-MATCH_3_SUB,Full 8x8 Chess with all 3 Chaos Rules + your drafted perks!,Cờ Vua 8x8 đầy đủ với cả 3 Chaos Rule + các đặc quyền bạn đã chọn!
+UI_TURN_PLAYER,Turn %d — YOUR TURN,Lượt %d — LƯỢT CỦA BẠN
+UI_TURN_BOSS,Turn %d — BOSS TURN,Lượt %d — LƯỢT CỦA BOSS
+UI_DICE_FMT,Dice: [%d] %s,Xúc Xắc: [%d] %s
+UI_GOLD_FMT,$%d,$%d
+UI_BENCH_HDR,Shogi Bench (Click to Drop):,Khay Tù Binh Shogi (Bấm để thả):
+UI_TAROT_HDR,Tarot Hand (Click to Cast):,Bài Tarot (Bấm để dùng):
+UI_MERGE_BTN,Merge 2★ %s!,Ghép 2★ %s!
+UI_CANCEL_MODE,Cancel Target,Hủy chọn
+UI_SELECT_DROP,Select an empty tile to drop unit!,Chọn 1 ô trống để thả quân!
+UI_SELECT_TAROT_1,Select target tile/unit on board!,Chọn mục tiêu trên bàn cờ!
+UI_SELECT_TAROT_2,Select SECOND unit to swap!,Chọn quân THỨ HAI để đổi chỗ!
+TITLE_GAME_NAME,CHAOS BOARD 2.0,CHAOS BOARD 2.0
+TITLE_TAGLINE,"Chess + Go + Shogi + Xiangqi + Caro + Ludo + Tarot + TFT","Cờ Vua + Cờ Vây + Shogi + Cờ Tướng + Caro + Cá Ngựa + Tarot + TFT"
+TITLE_HOW_TO_PLAY,"1. Roll Ludo Dice each turn (6 = Double Move, 2 = Free Drop).\n2. Capture -> Shogi Bench (Drop or Merge 3 for 2★!); Surround 4 sides (Go) to steal; Line 4 (Caro) = Lightning Strike (5 = Win!).\n3. Cast Tarot cards, pick TFT Augments, buy Balatro Jokers, and catch Boss CHEATS on the board!","1. Đổ Xúc Xắc đầu lượt (6 = Đi 2 nước, 2 = Thả quân miễn phí).\n2. Ăn quân vào Khay Shogi (Thả lại hoặc Ghép 3 lên 2★!); Vây 4 mặt (Cờ Vây) để bắt; Xếp hàng 4 (Caro) giáng sét (5 = Thắng luôn!).\n3. Dùng bài Tarot, chọn Lõi TFT, mua Joker Balatro và BẮT QUẢ TANG khi Boss ăn gian thật trên bàn cờ!"
+TITLE_START_BTN,START CHAOS RUN,BẮT ĐẦU CHAOS RUN
+MATCH_1_TITLE,Stage 1/3 — Chaos Crossroads (6x6),Ải 1/3 — Ngã Tư Hỗn Loạn (6x6)
+MATCH_1_SUB,Cannon + River + Shogi + Go + Caro active!,Pháo + Sông + Shogi + Cờ Vây + Caro đang bật!
+MATCH_2_TITLE,Stage 2/3 — Collapsing Arena (6x6),Ải 2/3 — Đấu Trường Sụp Đổ (6x6)
+MATCH_2_SUB,Tiles crack every 2 turns. Boss starts dropping units!,Mặt đất nứt mỗi 2 lượt. Boss cũng thả tù binh!
+MATCH_3_TITLE,Stage 3/3 — The Rulebreaker Finale (8x8),Ải 3/3 — Chung Kết Kẻ Phá Luật (8x8)
+MATCH_3_SUB,Full 8x8 Amalgam Arena. Use your Augments & Jokers!,Đấu trường 8x8 tổng lực. Dùng hết Lõi & Joker của bạn!
+DICE_EFFECT_1,Consolation (+$2 & +1 Token),An ủi (+$2 & +1 Token)
+DICE_EFFECT_2,Free Shogi Drop!,Thả quân Shogi miễn phí!
+DICE_EFFECT_3,Knockback on Capture!,Đẩy lùi khi ăn quân!
+DICE_EFFECT_4,Cracked Enemy Tile!,Nứt đất dưới chân địch!
+DICE_EFFECT_5,+1 Random Tarot!,Tặng +1 Lá Tarot!
+DICE_EFFECT_6,DOUBLE TURN (2 Moves!),LỤC! Đi 2 lượt liên tiếp!
+AUG_PICK_TITLE,CHOOSE 1 TFT AUGMENT,CHỌN 1 LÕI HỖN LOẠN (TFT)
+AUG_CARO_THREE_NAME,Caro Blitz [Gold],Caro Siêu Tốc [Vàng]
+AUG_CARO_THREE_DESC,3-in-a-row triggers Caro Lightning! 4-in-a-row wins immediately.,Xếp 3 quân đã nổ Sét Caro! Xếp 4 quân thắng ngay lập tức.
+AUG_SHOGI_TRADER_NAME,Shogi Broker [Silver],Lái Buôn Shogi [Bạc]
+AUG_SHOGI_TRADER_DESC,"Captures & Drops grant +$2. Dropped Pawns start at 2★!","Ăn hoặc thả quân thưởng +$2. Tốt thả xuống thành 2★ luôn!"
+AUG_LOADED_LUDO_NAME,Loaded Dice [Gold],Xúc Xắc Bịp [Vàng]
+AUG_LOADED_LUDO_DESC,Never roll 1. Double chance to roll 6 (Double Turn)!,Không bao giờ đổ ra 1. Tăng gấp đôi tỷ lệ ra 6!
+AUG_TAROT_ECHO_NAME,Tarot Echo [Prismatic],Vọng Âm Tarot [Kim Cương]
+AUG_TAROT_ECHO_DESC,First Tarot cast each match returns a copy to your hand!,Lá Tarot đầu tiên dùng mỗi trận tự nhân bản trả lại lên tay!
+AUG_EASY_STAR_NAME,Fast Synthesis [Prismatic],Hợp Thể Thần Tốc [Kim Cương]
+AUG_EASY_STAR_DESC,Only 2 identical pieces needed to Merge into 2★!,Chỉ cần 2 quân giống nhau là ghép được lên 2★!
+AUG_CANNON_BARRAGE_NAME,Xiangqi Artillery [Gold],Pháo Binh Đại Việt [Vàng]
+AUG_CANNON_BARRAGE_DESC,Start with an extra Cannon. Pawns crossing the River become Cannons!,Khởi đầu thêm 1 Pháo. Tốt qua sông tự hóa thành Pháo!
+JOKER_GOLDEN_CAP_NAME,Bounty Hunter,Thợ Săn Tiền Thưởng
+JOKER_GOLDEN_CAP_DESC,Every piece captured grants +$2.,Mỗi quân địch ăn được thưởng +$2.
+JOKER_GO_MASTER_NAME,Go Grandmaster,Kỳ Thủ Cờ Vây
+JOKER_GO_MASTER_DESC,Surround captures grant +1 Challenge Token.,Mỗi lần vây chết quân (Cờ Vây) thưởng +1 Token Bắt Bài.
+JOKER_VOID_WALKER_NAME,Void Walker,Bước Chân Hư Vô
+JOKER_VOID_WALKER_DESC,Your pieces can walk safely over Void tiles!,Quân của bạn đi qua được ô Vực Thẳm không bị sập!
+JOKER_BLUFF_BOUNTY_NAME,Fraud Auditor,Thanh Tra Gian Lận
+JOKER_BLUFF_BOUNTY_DESC,Catching Boss cheating grants +$5 & +1 Tarot!,Bắt Quả Tang Boss thưởng thêm +$5 & +1 Lá Tarot!
+JOKER_LUCKY_SIX_NAME,Lucky Sixes,Lục Bảo May Mắn
+JOKER_LUCKY_SIX_DESC,Rolling 6 grants +$3 and a free Pawn on Bench!,Đổ xúc xắc ra 6 nhận +$3 và +1 Tốt vào Khay!
+TAROT_FOOL_NAME,The Fool,Kẻ Khờ (Fool)
+TAROT_FOOL_DESC,Set Ludo Dice to 6 (+1 Extra Move this turn)!,Biến Xúc Xắc thành 6 (+1 nước đi trong lượt này)!
+TAROT_MAGICIAN_NAME,The Magician,Pháp Sư (Magician)
+TAROT_MAGICIAN_DESC,Transform 1 friendly Pawn into a Xiangqi Cannon!,Biến 1 Tốt của bạn thành Pháo Cờ Tướng!
+TAROT_DEATH_NAME,Death,Tử Thần (Death)
+TAROT_DEATH_DESC,Shatter any non-King tile into Void (captures enemy)!,Đập vỡ 1 ô bất kỳ thành Vực Thẳm (bắt luôn quân địch)!
+TAROT_HANGED_NAME,Hanged Man,Người Treo (Swap)
+TAROT_HANGED_DESC,Swap positions of ANY 2 units on the board!,Đổi vị trí 2 quân BẤT KỲ trên bàn cờ!
+TAROT_STAR_NAME,The Star,Ngôi Sao (Star)
+TAROT_STAR_DESC,Instantly upgrade 1 friendly piece to 2★!,Nâng cấp ngay 1 quân của bạn lên 2★!
+TAROT_TOWER_NAME,The Tower,Ngọn Tháp (Tower)
+TAROT_TOWER_DESC,Lock Boss cheats for 2 turns & add a Knight to Bench!,Khóa Boss ăn gian 2 lượt & tặng 1 Mã vào Khay!
+TAROT_USED_FOOL,Cast The Fool: Dice=6 (+1 Move)!,Dùng Kẻ Khờ: Xúc Xắc=6 (+1 Nước đi)!
+TAROT_USED_MAGICIAN,Cast The Magician: Pawn -> Cannon!,Dùng Pháp Sư: Tốt hóa Pháo!
+TAROT_USED_DEATH,Cast Death: Tile shattered to Void!,Dùng Tử Thần: Đập nát ô thành Vực Thẳm!
+TAROT_USED_HANGED,Cast Hanged Man: Units swapped!,Dùng Đổi Xác: Đã hoán đổi 2 quân!
+TAROT_USED_STAR,Cast The Star: Unit upgraded to 2★!,Dùng Ngôi Sao: Quân đã lên 2★!
+TAROT_USED_TOWER,Cast The Tower: Boss locked & +Knight!,Dùng Ngọn Tháp: Khóa Boss & +1 Mã!
+SHOP_TITLE,BALATRO CHAOS SHOP,CỬA HÀNG BALATRO HỖN LOẠN
+SHOP_REROLL,Reroll ($2),Đổi hàng ($2)
+SHOP_NEXT_STAGE,Enter Next Stage,Vào Ải Tiếp Theo
+SHOP_BUY_FMT,Buy ($%d),Mua ($%d)
+SHOP_BOUGHT,SOLD,ĐÃ MUA
+SHOP_SELL_JOKER,Sell %s (+$3),Bán %s (+$3)
+SHOP_PIECE_FMT,%s (To Bench),Quân %s (Vào Khay)
+SHOP_JOKERS_OWNED,Your Jokers (Max 5):,Joker Đang Có (Tối đa 5):
+RULE_AMALGAM_SUMMARY,"[6-in-1 Rules]\n• Cannon: leaps 1 screen to capture\n• River: crossed Pawns move sideways\n• Shogi: captures go to Bench -> Drop\n• Go: surround 4 sides to capture\n• Caro: 4-in-line = Strike, 5 = Win\n• 2★: Pawn 8-dir, Knight Knockback, Cannon AOE, King L-Leap","[Luật 6-trong-1]\n• Pháo: nhảy qua 1 ngòi để ăn\n• Sông: Tốt qua sông được đi ngang\n• Shogi: ăn quân vào Khay -> Thả lại\n• Cờ Vây: bịt 4 hướng tự bắt\n• Caro: hàng 4 nổ sét, hàng 5 thắng\n• 2★: Tốt 8 hướng, Mã đẩy lùi, Pháo nổ lan, Vua nhảy L"
 RULE_STOLEN_TAG, [STOLEN!], [ĐÃ CƯỚP!]
-RULE_BACKWARD_PAWNS_NAME,Worker Pawns,Tốt Lính Thợ
-RULE_BACKWARD_PAWNS_DESC,Pawns may step 1 square backward or sideways onto empty tiles.,Tốt được đi lùi hoặc đi ngang 1 ô vào ô trống.
-RULE_DISAPPEARING_TILES_NAME,Collapsing Arena,Đấu Trường Sụp Đổ
-RULE_DISAPPEARING_TILES_DESC,"Tiles crack under pressure and collapse into Void (new cracks appear every 2 turns; Kings are protected).","Các ô nứt đếm ngược rồi sập thành Vực Thẳm (ô mới tự nứt mỗi 2 lượt; Vua được bảo vệ)."
-RULE_FINE_PRINT_NAME,Fine Print,Điều Khoản Ẩn
-RULE_FINE_PRINT_DESC,"Public clause with a hidden exploit. Catch the Boss lying to steal Royal Knight Leap (King) & Side-Step (Pawns)!","Điều khoản ẩn của Boss. Bắt bài khi Boss nói dối để cướp Nhảy Mã cho Vua & Đi Ngang cho Tốt!"
-RULE_FINE_PRINT_STOLEN_DESC,"STOLEN! Your White King leaps like a Knight (L-shape), and White Pawns step sideways & backward!","ĐÃ CƯỚP! Vua Trắng của bạn được nhảy chữ L như Mã, và Tốt Trắng đi ngang + đi lùi tự do!"
+RULE_FINE_PRINT_STOLEN_DESC,"STOLEN! King leaps like Knight & Pawns step 8-ways/sideways!","ĐÃ CƯỚP! Vua nhảy L như Mã & Tốt đi ngang/lùi!"
 BOSS_TELL_FMT,Tell: %s,Biểu hiện: %s
-BOSS_CLAIM_TRUE_DECREE,"By official decree, Chess Kings cannot be left in check!","Theo sắc lệnh chính thức, quân Vua không được phép đứng trong thế bị chiếu!"
-BOSS_CLAIM_TRUE_BACKWARD,"Active Rulebook check: Worker Pawns (backward step) IS legally enabled!","Kiểm tra Sổ Luật: Luật Tốt Lính Thợ (đi lùi) ĐANG bật hợp lệ!"
-BOSS_CLAIM_TRUE_VOID,"Active Rulebook check: Collapsing Arena IS active and deletes non-King units at 0!","Kiểm tra Sổ Luật: Đấu Trường Sụp Đổ ĐANG bật và sẽ xóa sổ quân thường ở mức 0!"
 BOSS_TELL_CALM,"Calm tone, no flickering seal.","Giọng điềm tĩnh, con dấu không hề rung lắc."
 BOSS_TELL_POKER,"Stone-cold poker face. Impossible to read.","Gương mặt lạnh như tiền, không thể đoán qua biểu hiện."
-BOSS_TELL_FAKE_NERVOUS,"Boss clears throat and glances nervously (could be bait!).","Boss hắng giọng liếc nhìn sổ luật (coi chừng đòn nhử!)."
-BOSS_CLAIM_FINE_PRINT,Fine Print Clause #4: My pieces are immune to captures this turn!,Điều khoản ẩn #4: Quân của ta miễn nhiễm bị ăn trong lượt này!
+BOSS_TELL_FAKE_NERVOUS,"Boss clears throat nervously (could be bait!).","Boss hắng giọng lo âu (coi chừng đòn nhử!)."
 BOSS_TELL_SMUG,Smug grin; wax seal flickers over the contract.,Cười tự đắc; con dấu sáp khẽ nhấp nháy trên bản hợp đồng.
-BOSS_CLAIM_BLUFF_TELEPORT,"Special Rule: My unit %s teleports straight to (%d, %d)!","Luật Đặc Biệt: Quân %s của ta dịch chuyển thẳng tới (%d, %d)!"
-BOSS_CLAIM_BLUFF_SIDE_CAPTURE,"Troll Decree: Black Pawns now capture sideways on Tuesdays!","Sắc Lệnh Troll: Tốt Đen được quyền ăn ngang vào thứ Ba!"
-BOSS_CLAIM_BLUFF_TUESDAY_BAN,"Hidden Clause: Your Queen is banned from the center columns!","Điều Khoản Chặn: Hậu của bạn bị cấm đứng ở các cột giữa!"
-BOSS_CLAIM_BLUFF_CASTLE_TAX,"Royal Tax: Any Rook standing still must pay 1 Pawn or forfeit!","Thuế Hoàng Gia: Xe đứng yên không đi phải nộp 1 Tốt hoặc mất lượt!"
 BOSS_TELL_NERVOUS,Boss avoids looking at the Rulebook.,Boss tránh nhìn vào Sổ Luật.
-VERDICT_CRACKED_TILE,(Ground cracked under (%d,%d)!),(Đất dưới (%d,%d) vừa nứt toác!)
+BOSS_CHEAT_SPAWN,"CHEAT? Boss just dropped a Knight at (%d, %d) out of nowhere!","ĂN GIAN? Boss vừa thả lậu 1 Mã xuống ô (%d, %d) từ hư không!"
+BOSS_CHEAT_FAKE_CARO,"CHEAT? Boss yelled CARO! and zapped your piece at (%d, %d)!","ĂN GIAN? Boss hét CARO! và xóa sổ quân của bạn tại (%d, %d)!"
+BOSS_CHEAT_TELEPORT,"CHEAT? Boss teleported a piece straight to (%d, %d)!","ĂN GIAN? Boss vừa dịch chuyển lậu 1 quân thẳng tới (%d, %d)!"
+BOSS_AMALGAM_TRUE_DROP,"Boss dropped captured %s legally at (%d, %d) from Shogi Bench.","Boss thả quân %s từ Khay Tù Binh Shogi xuống (%d, %d)!"
+BOSS_AMALGAM_TRUE_CARO,"Rule Check: 4-in-a-row Caro Lightning IS an active rule!","Kiểm tra Luật: Xếp hàng 4 nổ Sét Caro ĐANG là luật hợp lệ!"
 LOG_STARTED,Started %s,Đã bắt đầu %s
 LOG_PLAYER_MOVED,You moved to %s,Bạn đã đi tới %s
 LOG_BOSS_MOVED,Boss moved.,Boss đã đi nước mới.
+LOG_DROPPED,Dropped %s at (%d, %d),Đã thả %s xuống (%d, %d)
+LOG_MERGED,MERGED! %s upgraded to 2★!,HỢP THỂ! %s đã lên 2★!
+LOG_GO_CAP,Go Surround captured %d unit(s)!,Cờ Vây đã bắt gọn %d quân!
+LOG_CARO_STRIKE,CARO LIGHTNING destroyed an enemy (+$2)!,SÉT CARO đánh bay 1 quân địch (+$2)!
+LOG_CARO_WIN,5-IN-A-ROW CARO VICTORY!,CHIẾN THẮNG CARO HÀNG 5!
 LOG_REJECTED,Rejected: %s,Bị từ chối: %s
-VERDICT_CHALLENGE_SUCCESS,CHALLENGE SUCCESS! Boss bluff locked 2 turns%s,BẮT BÀI THÀNH CÔNG! Boss bị khóa đòn gió 2 lượt%s
-VERDICT_STOLE_FP, + STOLE FINE PRINT!, + ĐÃ CƯỚP ĐIỀU KHOẢN ẨN!
-VERDICT_CHALLENGE_FAIL,Challenge FAILED (-1 Token). Claim was true.,Bắt bài THẤT BẠI (-1 Token). Tuyên bố là thật.
-VERDICT_IGNORE_BLUFF,Engine auto-rejected illegal Boss proposal (no Challenge bonus).,Hệ thống tự từ chối nước đi phạm luật của Boss (không có thưởng bắt bài).
-LOG_CHALLENGE_SUCCESS,Challenge SUCCESS!,Bắt bài THÀNH CÔNG!
-LOG_CHALLENGE_FAIL,Challenge FAILED (-1 Token).,Bắt bài THẤT BẠI (-1 Token).
-LOG_ENGINE_BLOCKED,Engine blocked Boss proposal automatically.,Hệ thống đã tự động chặn đề xuất phạm luật của Boss.
-BANNER_CAUGHT,CAUGHT LYING!%s,BẮT QUẢ TANG NÓI DỐI!%s
-BANNER_CLAIM_TRUE,CLAIM WAS TRUE! (-1 Token),TUYÊN BỐ LÀ THẬT! (-1 Token)
+VERDICT_CHALLENGE_SUCCESS,OBJECTION SUCCESS! Cheat reverted +$%d!,BẮT QUẢ TANG! Hủy gian lận +$%d!
+VERDICT_CHALLENGE_FAIL,OBJECTION FAILED (-1 Token, -$2). Boss move was legal!,Bắt hụt (-1 Token, -$2). Nước đó hợp lệ!
+VERDICT_IGNORE_BLUFF,Ignored Boss action — Boss kept the advantage!,Đã bỏ qua — Boss giữ nguyên lợi thế trên bàn!
+LOG_CHALLENGE_SUCCESS,Caught Boss cheating!,Đã bắt quả tang Boss ăn gian!
+LOG_CHALLENGE_FAIL,False accusation (-1 Token, -$2).,Bắt bài hụt (-1 Token, -$2).
+LOG_ENGINE_BLOCKED,Ignored Boss cheat.,Đã bỏ qua chiêu ăn gian của Boss.
+BANNER_CAUGHT,CAUGHT CHEATING! +$%d,BẮT QUẢ TANG! +$%d
+BANNER_CLAIM_TRUE,IT WAS LEGAL! (-1 Token),NƯỚC ĐÓ HỢP LỆ! (-1 Token)
+BANNER_CARO,CARO LIGHTNING!,SÉT CARO!
+BANNER_STAR_UP,2★ UPGRADE!,LÊN 2 SAO!
 PROMO_CHOOSE,Choose Promotion:,Chọn quân phong cấp:
 PROMO_QUEEN,Queen,Hậu
 PROMO_ROOK,Rook,Xe
 PROMO_BISHOP,Bishop,Tượng
 PROMO_KNIGHT,Knight,Mã
-END_VICTORY,VICTORY! You defeated The Rulebreaker!,CHIẾN THẮNG! Bạn đã đánh bại Kẻ Phá Luật!
-END_DRAW,DRAW (%s),HÒA (%s)
+END_VICTORY,VICTORY! You cleared the stage (+$6)!,CHIẾN THẮNG! Qua ải (+$6)!
+END_RUN_COMPLETE,GRAND VICTORY! You conquered CHAOS BOARD 2.0!,ĐẠI THẮNG! Bạn đã phá đảo CHAOS BOARD 2.0!
+END_DRAW,DRAW (%s) — Boss tries to steal the tie!,HÒA (%s) — Boss định cướp phần thắng!
 END_DEFEAT,DEFEAT! The Rulebreaker wins.,THẤT BẠI! Kẻ Phá Luật đã thắng.
-END_DRAFT_PROMPT,MINI-DRAFT: Choose 1 Perk for the next match:,CHỌN ĐẶC QUYỀN: Chọn 1 Đặc quyền cho trận tiếp theo:
-END_PLAY_NEW_RUN,Play New Run (Match 1),Chơi lượt mới (Trận 1)
-END_RETRY_MATCH,Retry Match,Thử lại trận này
-PERK_TOKEN_RESERVE_TITLE,Token Reserve,Dự Trữ Token
-PERK_TOKEN_RESERVE_DESC,Start future matches with +2 Challenge Tokens.,Bắt đầu các trận sau với +2 Challenge Token.
-PERK_ANCHOR_TITLE,Board Anchor,Neo Bàn Cờ
-PERK_ANCHOR_DESC,Protect a central contested tile from collapsing.,Bảo vệ một ô tranh chấp ở trung tâm khỏi bị sập.
-PERK_BACKWARD_TITLE,Backward Mastery,Bậc Thầy Đi Lùi
-PERK_BACKWARD_DESC,Only YOUR Pawns can move backward in the Final Match!,Chỉ Tốt của BẠN mới được đi lùi ở Trận Chung Kết!
-PERK_EXTRA_SCRUTINY_TITLE,Extra Scrutiny,Soi Xét Kỹ Lưỡng
-PERK_EXTRA_SCRUTINY_DESC,Start the Final Match with +2 Challenge Tokens.,Bắt đầu Trận Chung Kết với +2 Challenge Token.
+END_PLAY_NEW_RUN,Play New Chaos Run,Chơi Run Mới
+END_RETRY_MATCH,Retry This Stage,Thử lại ải này
+END_OPEN_SHOP,Open Balatro Shop ->,Mở Shop Balatro ->
+PIECE_PAWN,Pawn,Tốt
+PIECE_KNIGHT,Knight,Mã
+PIECE_BISHOP,Bishop,Tượng
+PIECE_ROOK,Rook,Xe
+PIECE_QUEEN,Queen,Hậu
+PIECE_CANNON,Cannon,Pháo
+PIECE_KING,King,Vua

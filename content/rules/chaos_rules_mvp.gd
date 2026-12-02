@@ -4,6 +4,7 @@ extends RefCounted
 const RULE_BACKWARD_PAWNS: String = "rule.chaos.chess.backward_pawns"
 const RULE_DISAPPEARING_TILES: String = "rule.chaos.board.disappearing_tiles"
 const RULE_FINE_PRINT: String = "rule.chaos.info.fine_print"
+const RULE_AMALGAM_CORE: String = "rule.chaos.amalgam.core"
 
 const EFFECT_TICK_DISAPPEARING_TILES: String = "effect.board.tick_disappearing_tiles"
 const EFFECT_SPAWN_DISAPPEARING_TILE: String = "effect.board.spawn_disappearing_tile"
@@ -38,6 +39,21 @@ static func register_all(engine: RuleEngine) -> void:
 			Callable(ChaosRulesMVP, "_validate_fine_print"),
 		)
 	)
+
+	var am_def := RuleDefinition.new(RULE_AMALGAM_CORE, "Chaos Amalgam 6-in-1")
+	am_def.description = (
+		"Cannon & River + Shogi Drop + Go Surround + Caro Strike + Ludo Dice + 2-Star Merge."
+	)
+	am_def.priority = ChaosEnums.PRIORITY_BASE_VARIANT
+	engine.register_definition(am_def, Callable(ChaosRulesMVP, "_transform_amalgam"))
+
+
+static func _transform_amalgam(
+	state: MatchState,
+	_inst: RuleInstance,
+	candidates: Array,
+) -> Array:
+	return ChaosAmalgamRules.transform_amalgam_candidates(state, candidates)
 
 
 static func handle_effect(

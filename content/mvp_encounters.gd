@@ -252,6 +252,47 @@ static func create_match_setup(
 	return {"state": state, "title": title, "subtitle": subtitle}
 
 
+static func create_amalgam_match_setup(
+	match_index: int,
+	run: RogueliteRun,
+	chess: ChessModule,
+	engine: RuleEngine,
+	rng: SeededRNG,
+) -> Dictionary:
+	var setup: Dictionary = create_match_setup(
+		match_index, [], chess, engine, rng
+	)
+	var state: MatchState = setup["state"] as MatchState
+	engine.attach_rule_to_state(state, ChaosRulesMVP.RULE_AMALGAM_CORE)
+
+	# Upgrade White setup for 6-in-1 Amalgam feel: add Cannon + apply King/Augment perks
+	for u: Unit in state.get_units_for_controller(ChessConstants.WHITE):
+		if u.unit_type == ChessConstants.KNIGHT or u.unit_type == ChessConstants.BISHOP:
+			u.unit_type = ChaosAmalgamRules.UNIT_CANNON
+			break
+	if run.augments.has("aug.cannon_barrage"):
+		for u: Unit in state.get_units_for_controller(ChessConstants.WHITE):
+			if u.unit_type == ChessConstants.PAWN:
+				u.unit_type = ChaosAmalgamRules.UNIT_CANNON
+				break
+	if run.king_upgraded:
+		for u: Unit in state.get_units_for_controller(ChessConstants.WHITE):
+			if u.unit_type == ChessConstants.KING:
+				u.set_star_level(2)
+
+	# Give Black a Cannon too in match 2 and 3!
+	if match_index >= 2:
+		for u: Unit in state.get_units_for_controller(ChessConstants.BLACK):
+			if u.unit_type == ChessConstants.BISHOP or u.unit_type == ChessConstants.KNIGHT:
+				u.unit_type = ChaosAmalgamRules.UNIT_CANNON
+				break
+
+	ChaosAmalgamRules.init_state_resources(
+		state, run.augments, run.jokers, run.starting_bench
+	)
+	return setup
+
+
 static func get_draft_options(after_match_index: int) -> Array[Dictionary]:
 	if after_match_index == 1:
 		return [

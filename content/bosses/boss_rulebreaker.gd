@@ -192,3 +192,162 @@ func _pick_bluff_tell(rng: SeededRNG, default_key: String) -> String:
 	if poker:
 		return TranslationServer.translate("BOSS_TELL_POKER")
 	return TranslationServer.translate(default_key)
+
+
+func perform_amalgam_proposal(state: MatchState, rng: SeededRNG) -> ProposalRecord:
+	if int(state.resources.get(ChallengeManager.RESOURCE_BLUFF_LOCK, 0)) > 0:
+		return null
+	var pid: String = "amalgam_prop_%d" % _proposal_counter
+	_proposal_counter += 1
+
+	var roll: float = rng.randf_domain(SeededRNG.DOMAIN_BOSS_BEHAVIOR)
+	# Mix 30% truthful rules/moves when player has challenged before or after turn 2
+	if (player_challenge_count >= 1 or state.turn_index >= 3) and roll < 0.3:
+		var b_bench: Array = ChaosAmalgamRules.get_bench(state, ChessConstants.BLACK)
+		if not b_bench.is_empty():
+			var drop_pos := _find_empty_tile_near_center(state, rng)
+			if drop_pos != Vector2i(-1, -1):
+				var dropped_type: String = str(b_bench[0])
+				var dropped: Unit = ChaosAmalgamRules.drop_from_bench(
+					state, ChessConstants.BLACK, 0, drop_pos
+				)
+				if dropped != null:
+					var prop_drop := ProposalRecord.new(
+						pid,
+						BOSS_ID,
+						ProposalRecord.TYPE_CLAIM,
+						TranslationServer.translate("BOSS_AMALGAM_TRUE_DROP")
+						% [dropped_type.to_upper(), drop_pos.x, drop_pos.y],
+						{"is_truthful": true, "reason": "Legal Shogi Reserve Drop."}
+					)
+					prop_drop.is_truthful = true
+					prop_drop.verdict_reason = "Legal Shogi Reserve Drop."
+					prop_drop.tell_hint = TranslationServer.translate("BOSS_TELL_CALM")
+					return prop_drop
+
+		var prop_true := ProposalRecord.new(
+			pid,
+			BOSS_ID,
+			ProposalRecord.TYPE_CLAIM,
+			TranslationServer.translate("BOSS_AMALGAM_TRUE_CARO"),
+			{"is_truthful": true, "reason": "Caro 4-in-a-row strike is active."}
+		)
+		prop_true.is_truthful = true
+		prop_true.verdict_reason = "Caro 4-in-a-row strike is active."
+		prop_true.tell_hint = TranslationServer.translate("BOSS_TELL_FAKE_NERVOUS")
+		return prop_true
+
+	# Real on-board cheating! (Mutates board temporarily until caught or ignored)
+	var cheat_roll: int = rng.randi_range_domain(SeededRNG.DOMAIN_BOSS_BEHAVIOR, 0, 2)
+	if cheat_roll == 0:
+		var empty_pos := _find_empty_tile_near_center(state, rng)
+		if empty_pos != Vector2i(-1, -1):
+			var fake_id: String = "cheat_b_%d" % _proposal_counter
+			var u := Unit.new(fake_id, ChessConstants.KNIGHT, ChessConstants.BLACK, empty_pos)
+			state.units[fake_id] = u
+			var prop_spawn := ProposalRecord.new(
+				pid,
+				BOSS_ID,
+				ProposalRecord.TYPE_ILLEGAL_ACTION,
+				TranslationServer.translate("BOSS_CHEAT_SPAWN") % [empty_pos.x, empty_pos.y],
+				{
+					"is_truthful": false,
+					"cheat_kind": "spawn_unit",
+					"unit_id": fake_id,
+					"reason": "Boss illegally spawned a Knight out of thin air!",
+				}
+			)
+			prop_spawn.is_truthful = false
+			prop_spawn.fine_print_rule_id = ChaosRulesMVP.RULE_FINE_PRINT
+			prop_spawn.tell_hint = _pick_bluff_tell(rng, "BOSS_TELL_NERVOUS")
+			return prop_spawn
+
+	if cheat_roll == 1:
+		var victim: Unit = null
+		for wu: Unit in state.get_units_for_controller(ChessConstants.WHITE):
+			if wu.unit_type != ChessConstants.KING:
+				victim = wu
+				break
+		if victim != null:
+			var saved: Dictionary = victim.to_dict()
+			state.units.erase(victim.id)
+			var prop_caro := ProposalRecord.new(
+				pid,
+				BOSS_ID,
+				ProposalRecord.TYPE_ILLEGAL_ACTION,
+				TranslationServer.translate("BOSS_CHEAT_FAKE_CARO")
+				% [victim.pos.x, victim.pos.y],
+				{
+					"is_truthful": false,
+					"cheat_kind": "fake_caro_zap",
+					"saved_unit": saved,
+					"reason": "Boss triggered fake Caro strike with only 2 pieces!",
+				}
+			)
+			prop_caro.is_truthful = false
+			prop_caro.fine_print_rule_id = ChaosRulesMVP.RULE_FINE_PRINT
+			prop_caro.tell_hint = _pick_bluff_tell(rng, "BOSS_TELL_SMUG")
+			return prop_caro
+
+	# Cheat 2: Illegal teleport of a Black unit behind White lines
+	var mover: Unit = null
+	for bu: Unit in state.get_units_for_controller(ChessConstants.BLACK):
+		if bu.unit_type != ChessConstants.KING:
+			mover = bu
+			break
+	var dest: Vector2i = _find_empty_tile_near_center(state, rng)
+	if mover != null and dest != Vector2i(-1, -1):
+		var old_pos: Vector2i = mover.pos
+		mover.pos = dest
+		var prop_tp := ProposalRecord.new(
+			pid,
+			BOSS_ID,
+			ProposalRecord.TYPE_ILLEGAL_ACTION,
+			TranslationServer.translate("BOSS_CHEAT_TELEPORT") % [dest.x, dest.y],
+			{
+				"is_truthful": false,
+				"cheat_kind": "teleport",
+				"unit_id": mover.id,
+				"old_pos": [old_pos.x, old_pos.y],
+				"reason": "Boss illegally teleported a piece across the board!",
+			}
+		)
+		prop_tp.is_truthful = false
+		prop_tp.fine_print_rule_id = ChaosRulesMVP.RULE_FINE_PRINT
+		prop_tp.tell_hint = _pick_bluff_tell(rng, "BOSS_TELL_NERVOUS")
+		return prop_tp
+
+	return maybe_create_proposal(state, rng)
+
+
+static func revert_amalgam_cheat(state: MatchState, prop: ProposalRecord) -> void:
+	if prop == null or prop.is_truthful:
+		return
+	var t: Dictionary = prop.truth_target
+	var kind: String = str(t.get("cheat_kind", ""))
+	if kind == "spawn_unit":
+		state.units.erase(str(t.get("unit_id", "")))
+	elif kind == "fake_caro_zap":
+		var saved: Dictionary = t.get("saved_unit", {})
+		if not saved.is_empty():
+			var restored: Unit = Unit.from_dict(saved)
+			state.units[restored.id] = restored
+	elif kind == "teleport":
+		var uid: String = str(t.get("unit_id", ""))
+		var old_arr: Array = t.get("old_pos", [])
+		if state.units.has(uid) and old_arr.size() >= 2:
+			var u: Unit = state.units[uid] as Unit
+			u.pos = Vector2i(int(old_arr[0]), int(old_arr[1]))
+
+
+func _find_empty_tile_near_center(state: MatchState, rng: SeededRNG) -> Vector2i:
+	var empties: Array[Vector2i] = []
+	for y: int in range(1, state.board.height - 1):
+		for x: int in range(state.board.width):
+			var p := Vector2i(x, y)
+			if state.board.is_walkable(p) and state.get_unit_at(p) == null:
+				empties.append(p)
+	if empties.is_empty():
+		return Vector2i(-1, -1)
+	var idx: int = rng.randi_range_domain(SeededRNG.DOMAIN_BOSS_BEHAVIOR, 0, empties.size() - 1)
+	return empties[idx]

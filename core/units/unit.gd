@@ -31,6 +31,14 @@ func duplicate_deep() -> Unit:
 	return copy
 
 
+func get_star_level() -> int:
+	return clampi(int(metadata.get("star", 1)), 1, 3)
+
+
+func set_star_level(level: int) -> void:
+	metadata["star"] = clampi(level, 1, 3)
+
+
 func to_dict() -> Dictionary:
 	return {
 		"id": id,

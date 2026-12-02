@@ -7,6 +7,7 @@ const PIECE_VALUES: Dictionary = {
 	ChessConstants.BISHOP: 330,
 	ChessConstants.ROOK: 500,
 	ChessConstants.QUEEN: 900,
+	ChaosAmalgamRules.UNIT_CANNON: 450,
 	ChessConstants.KING: 20000,
 }
 

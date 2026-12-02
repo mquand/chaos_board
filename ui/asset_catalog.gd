@@ -29,6 +29,8 @@ static func get_piece_texture(side: String, unit_type: String) -> Texture2D:
 			t_code = "n"
 		ChessConstants.PAWN:
 			t_code = "p"
+		"cannon":
+			t_code = "c"
 	return _load_tex("res://assets/pieces/%s/%s%s.svg" % [PIECE_SET, s_prefix, t_code])
 
 
