@@ -1106,66 +1106,66 @@ Bot MVP gồm:
 - Khoảng cách tới mục tiêu.
 - Khả năng ăn quân.
 
-[01 — Core Gameplay Specification](CHAOS%20BOARD%20%E2%80%94%20Project%20Home%20&%20GDD%20v0%202/01%20%E2%80%94%20Core%20Gameplay%20Specification%2042a12dc453a0814489d9f9ac93094c07.md)
+[01 — Core Gameplay Specification](specs/01-core-gameplay.md)
 
-[02 — Chess Module Specification](CHAOS%20BOARD%20%E2%80%94%20Project%20Home%20&%20GDD%20v0%202/02%20%E2%80%94%20Chess%20Module%20Specification%2042a12dc453a081c9ad11e0a3a6cb10a9.md)
+[02 — Chess Module Specification](specs/02-chess-module.md)
 
-[03 — Rule Engine Specification](CHAOS%20BOARD%20%E2%80%94%20Project%20Home%20&%20GDD%20v0%202/03%20%E2%80%94%20Rule%20Engine%20Specification%2042a12dc453a0811e9c69c976c70578e8.md)
+[03 — Rule Engine Specification](specs/03-rule-engine.md)
 
-[04 — Chaos Rule Library Specification](CHAOS%20BOARD%20%E2%80%94%20Project%20Home%20&%20GDD%20v0%202/04%20%E2%80%94%20Chaos%20Rule%20Library%20Specification%2042a12dc453a0817a9e9be0d82793ffd8.md)
+[04 — Chaos Rule Library Specification](specs/04-chaos-rule-library.md)
 
-[05 — Chaos & Hybrid Gameplay Specification](CHAOS%20BOARD%20%E2%80%94%20Project%20Home%20&%20GDD%20v0%202/05%20%E2%80%94%20Chaos%20&%20Hybrid%20Gameplay%20Specification%2042a12dc453a0818f8e9bd898d88ed84a.md)
+[05 — Chaos & Hybrid Gameplay Specification](specs/05-chaos-and-hybrid-gameplay.md)
 
-[06 — Troll & Boss Gameplay Specification](CHAOS%20BOARD%20%E2%80%94%20Project%20Home%20&%20GDD%20v0%202/06%20%E2%80%94%20Troll%20&%20Boss%20Gameplay%20Specification%2042a12dc453a081c8a9c2fe3f5da38743.md)
+[06 — Troll & Boss Gameplay Specification](specs/06-troll-and-boss-gameplay.md)
 
-[07 — Game Mode & Roguelite Progression Specification](CHAOS%20BOARD%20%E2%80%94%20Project%20Home%20&%20GDD%20v0%202/07%20%E2%80%94%20Game%20Mode%20&%20Roguelite%20Progression%20Specificati%2042a12dc453a0815fb7e4e53cdd06a03b.md)
+[07 — Game Mode & Roguelite Progression Specification](specs/07-game-mode-and-roguelite-progression.md)
 
-[08 — Technical Architecture & Implementation Specification](CHAOS%20BOARD%20%E2%80%94%20Project%20Home%20&%20GDD%20v0%202/08%20%E2%80%94%20Technical%20Architecture%20&%20Implementation%20Speci%2042a12dc453a081458a64d26e58a592c4.md)
+[08 — Technical Architecture & Implementation Specification](specs/08-technical-architecture.md)
 
-[09 — UI/UX & Interaction Specification](CHAOS%20BOARD%20%E2%80%94%20Project%20Home%20&%20GDD%20v0%202/09%20%E2%80%94%20UI%20UX%20&%20Interaction%20Specification%2042a12dc453a081a88eebc9cc1f04f38e.md)
+[09 — UI/UX & Interaction Specification](specs/09-ui-ux-and-interaction.md)
 
-[10 — AI & Bot Specification](CHAOS%20BOARD%20%E2%80%94%20Project%20Home%20&%20GDD%20v0%202/10%20%E2%80%94%20AI%20&%20Bot%20Specification%2042a12dc453a081699920d530cb1aeef4.md)
+[10 — AI & Bot Specification](specs/10-ai-and-bot.md)
 
-[11 — Content & Data Specification](CHAOS%20BOARD%20%E2%80%94%20Project%20Home%20&%20GDD%20v0%202/11%20%E2%80%94%20Content%20&%20Data%20Specification%2042a12dc453a081728b35fc93d177f35c.md)
+[11 — Content & Data Specification](specs/11-content-and-data.md)
 
-[12 — QA, Testing & Validation Specification](CHAOS%20BOARD%20%E2%80%94%20Project%20Home%20&%20GDD%20v0%202/12%20%E2%80%94%20QA,%20Testing%20&%20Validation%20Specification%2042a12dc453a0810ebee5fc6e878f0faf.md)
+[12 — QA, Testing & Validation Specification](specs/12-qa-testing-and-validation.md)
 
-[13 — Game Balance & Economy Specification](CHAOS%20BOARD%20%E2%80%94%20Project%20Home%20&%20GDD%20v0%202/13%20%E2%80%94%20Game%20Balance%20&%20Economy%20Specification%2042a12dc453a08111bf33f2e2b58471ae.md)
+[13 — Game Balance & Economy Specification](specs/13-game-balance-and-economy.md)
 
-[14 — Art & Visual Specification](CHAOS%20BOARD%20%E2%80%94%20Project%20Home%20&%20GDD%20v0%202/14%20%E2%80%94%20Art%20&%20Visual%20Specification%2042a12dc453a081efbdd8c9fb0f10dc69.md)
+[14 — Art & Visual Specification](specs/14-art-and-visual.md)
 
-[15 — Audio Specification](CHAOS%20BOARD%20%E2%80%94%20Project%20Home%20&%20GDD%20v0%202/15%20%E2%80%94%20Audio%20Specification%2042a12dc453a0813ca2aff69ddfc32c15.md)
+[15 — Audio Specification](specs/15-audio.md)
 
-[16 — Narrative & Worldbuilding Specification](CHAOS%20BOARD%20%E2%80%94%20Project%20Home%20&%20GDD%20v0%202/16%20%E2%80%94%20Narrative%20&%20Worldbuilding%20Specification%2042a12dc453a081708b21df6de60a823b.md)
+[16 — Narrative & Worldbuilding Specification](specs/16-narrative-and-worldbuilding.md)
 
-[17 — Accessibility & Localization Specification](CHAOS%20BOARD%20%E2%80%94%20Project%20Home%20&%20GDD%20v0%202/17%20%E2%80%94%20Accessibility%20&%20Localization%20Specification%2042a12dc453a081d68531d4d7011adaf6.md)
+[17 — Accessibility & Localization Specification](specs/17-accessibility-and-localization.md)
 
-[18 — Tutorial & Onboarding Specification](CHAOS%20BOARD%20%E2%80%94%20Project%20Home%20&%20GDD%20v0%202/18%20%E2%80%94%20Tutorial%20&%20Onboarding%20Specification%2042a12dc453a081e1a15edbb9e36e61b0.md)
+[18 — Tutorial & Onboarding Specification](specs/18-tutorial-and-onboarding.md)
 
-[19 — Production Roadmap & Milestone Specification](CHAOS%20BOARD%20%E2%80%94%20Project%20Home%20&%20GDD%20v0%202/19%20%E2%80%94%20Production%20Roadmap%20&%20Milestone%20Specification%2042a12dc453a08179a629d5e33fdfa90e.md)
+[19 — Production Roadmap & Milestone Specification](specs/19-production-roadmap-and-milestone.md)
 
-[20 — Risk Management & Decision Log Specification](CHAOS%20BOARD%20%E2%80%94%20Project%20Home%20&%20GDD%20v0%202/20%20%E2%80%94%20Risk%20Management%20&%20Decision%20Log%20Specification%2042a12dc453a081c6a86eccfb6da977b4.md)
+[20 — Risk Management & Decision Log Specification](specs/20-risk-management-and-decision-log.md)
 
-[21 — Detailed Technical Implementation Plan](CHAOS%20BOARD%20%E2%80%94%20Project%20Home%20&%20GDD%20v0%202/21%20%E2%80%94%20Detailed%20Technical%20Implementation%20Plan%2042a12dc453a081288556e643ecc0062c.md)
+[21 — Detailed Technical Implementation Plan](specs/21-detailed-technical-implementation-plan.md)
 
-[22 — API & Module Contract Specification](CHAOS%20BOARD%20%E2%80%94%20Project%20Home%20&%20GDD%20v0%202/22%20%E2%80%94%20API%20&%20Module%20Contract%20Specification%2042a12dc453a0817cba7ef04579f86337.md)
+[22 — API & Module Contract Specification](specs/22-api-and-module-contract.md)
 
-[23 — Build, CI/CD & DevOps Specification](CHAOS%20BOARD%20%E2%80%94%20Project%20Home%20&%20GDD%20v0%202/23%20%E2%80%94%20Build,%20CI%20CD%20&%20DevOps%20Specification%2042a12dc453a081409f61de1a133d493a.md)
+[23 — Build, CI/CD & DevOps Specification](specs/23-build-cicd-and-devops.md)
 
-[24 — Save Data & Migration Specification](CHAOS%20BOARD%20%E2%80%94%20Project%20Home%20&%20GDD%20v0%202/24%20%E2%80%94%20Save%20Data%20&%20Migration%20Specification%2042a12dc453a081448175ce0523db3b97.md)
+[24 — Save Data & Migration Specification](specs/24-save-data-and-migration.md)
 
-[25 — Security & Anti-Cheat Specification](CHAOS%20BOARD%20%E2%80%94%20Project%20Home%20&%20GDD%20v0%202/25%20%E2%80%94%20Security%20&%20Anti-Cheat%20Specification%2042a12dc453a081b5a270cc1842cfef5a.md)
+[25 — Security & Anti-Cheat Specification](specs/25-security-and-anti-cheat.md)
 
-[26 — Performance & Platform Requirements Specification](CHAOS%20BOARD%20%E2%80%94%20Project%20Home%20&%20GDD%20v0%202/26%20%E2%80%94%20Performance%20&%20Platform%20Requirements%20Specifica%2042a12dc453a081169831d053c695d517.md)
+[26 — Performance & Platform Requirements Specification](specs/26-performance-and-platform-requirements.md)
 
-[27 — Monetization & DLC Specification](CHAOS%20BOARD%20%E2%80%94%20Project%20Home%20&%20GDD%20v0%202/27%20%E2%80%94%20Monetization%20&%20DLC%20Specification%2042a12dc453a081c19b22d7115f647542.md)
+[27 — Monetization & DLC Specification](specs/27-monetization-and-dlc.md)
 
-[28 — Release & Distribution Specification](CHAOS%20BOARD%20%E2%80%94%20Project%20Home%20&%20GDD%20v0%202/28%20%E2%80%94%20Release%20&%20Distribution%20Specification%2042a12dc453a08188b1c2c359cc0f1407.md)
+[28 — Release & Distribution Specification](specs/28-release-and-distribution.md)
 
-[29 — Live Operations & Post-Launch Support Specification](CHAOS%20BOARD%20%E2%80%94%20Project%20Home%20&%20GDD%20v0%202/29%20%E2%80%94%20Live%20Operations%20&%20Post-Launch%20Support%20Specifi%2042a12dc453a081deb1e9e7c4838f5d4a.md)
+[29 — Live Operations & Post-Launch Support Specification](specs/29-live-operations-and-post-launch-support.md)
 
-[30 — Production Asset Inventory Specification](CHAOS%20BOARD%20%E2%80%94%20Project%20Home%20&%20GDD%20v0%202/30%20%E2%80%94%20Production%20Asset%20Inventory%20Specification%2042a12dc453a081e6a6e7f746bf50c54c.md)
+[30 — Production Asset Inventory Specification](specs/30-production-asset-inventory.md)
 
-[31 — Test Plan & Test Case Catalog](CHAOS%20BOARD%20%E2%80%94%20Project%20Home%20&%20GDD%20v0%202/31%20%E2%80%94%20Test%20Plan%20&%20Test%20Case%20Catalog%2042a12dc453a081dc9c2bc9386a886616.md)
+[31 — Test Plan & Test Case Catalog](specs/31-test-plan-and-test-case-catalog.md)
 
-[32 — Cross-Document Technical Audit & Canonical Decisions](CHAOS%20BOARD%20%E2%80%94%20Project%20Home%20&%20GDD%20v0%202/32%20%E2%80%94%20Cross-Document%20Technical%20Audit%20&%20Canonical%20De%2042a12dc453a08161b48bec75c4c4dbb7.md)
+[32 — Cross-Document Technical Audit & Canonical Decisions](specs/32-cross-document-technical-audit.md)

@@ -1,1 +1,16 @@
+# macOS
 .DS_Store
+.AppleDouble
+.LSOverride
+
+# Godot 4
+.godot/
+*.tmp
+*.log
+export_presets.cfg
+
+# Builds & artifacts
+build/
+dist/
+*.pck
+*.zip
