@@ -45,12 +45,15 @@ func to_dict() -> Dictionary:
 
 static func from_dict(data: Dictionary) -> Unit:
 	var p_arr: Array = data.get("pos", [0, 0])
-	var unit := Unit.new(
-		str(data.get("id", "")),
-		str(data.get("unit_type", "")),
-		str(data.get("owner_id", "")),
-		Vector2i(int(p_arr[0]), int(p_arr[1])),
-		str(data.get("controller_id", "")),
+	var unit := (
+		Unit
+		. new(
+			str(data.get("id", "")),
+			str(data.get("unit_type", "")),
+			str(data.get("owner_id", "")),
+			Vector2i(int(p_arr[0]), int(p_arr[1])),
+			str(data.get("controller_id", "")),
+		)
 	)
 	unit.has_moved = bool(data.get("has_moved", false))
 	unit.metadata = (data.get("metadata", {}) as Dictionary).duplicate(true)

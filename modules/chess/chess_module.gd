@@ -68,13 +68,21 @@ func _setup_standard_8x8(state: MatchState) -> void:
 		ChessConstants.ROOK,
 	]
 	for x: int in range(8):
-		var b_back := Unit.new("b_%s_%d" % [back_rank[x], x], back_rank[x], ChessConstants.BLACK, Vector2i(x, 0))
+		var b_back := Unit.new(
+			"b_%s_%d" % [back_rank[x], x], back_rank[x], ChessConstants.BLACK, Vector2i(x, 0)
+		)
 		state.units[b_back.id] = b_back
-		var b_pawn := Unit.new("b_pawn_%d" % x, ChessConstants.PAWN, ChessConstants.BLACK, Vector2i(x, 1))
+		var b_pawn := Unit.new(
+			"b_pawn_%d" % x, ChessConstants.PAWN, ChessConstants.BLACK, Vector2i(x, 1)
+		)
 		state.units[b_pawn.id] = b_pawn
-		var w_pawn := Unit.new("w_pawn_%d" % x, ChessConstants.PAWN, ChessConstants.WHITE, Vector2i(x, 6))
+		var w_pawn := Unit.new(
+			"w_pawn_%d" % x, ChessConstants.PAWN, ChessConstants.WHITE, Vector2i(x, 6)
+		)
 		state.units[w_pawn.id] = w_pawn
-		var w_back := Unit.new("w_%s_%d" % [back_rank[x], x], back_rank[x], ChessConstants.WHITE, Vector2i(x, 7))
+		var w_back := Unit.new(
+			"w_%s_%d" % [back_rank[x], x], back_rank[x], ChessConstants.WHITE, Vector2i(x, 7)
+		)
 		state.units[w_back.id] = w_back
 
 
@@ -100,9 +108,12 @@ func validate_base_action(state: MatchState, action: Dictionary) -> ChaosResult:
 	var target_unit_id: String = str(payload["unit_id"])
 	var target_to: Vector2i = _to_vec2i(payload["to"])
 	var target_promo: String = str(payload.get("promotion", ""))
-	var candidates: Array = action.get(
-		"candidates",
-		generate_candidates(state, actor),
+	var candidates: Array = (
+		action
+		. get(
+			"candidates",
+			generate_candidates(state, actor),
+		)
 	)
 	var matched: Dictionary = {}
 	for cand: Dictionary in candidates:
@@ -151,15 +162,21 @@ func apply_base_action(staged: MatchState, action: Dictionary) -> Array[Dictiona
 		var captured: Unit = staged.units[capture_id] as Unit
 		staged.units.erase(capture_id)
 		is_capture = true
-		events.append({
-			"type": "unit_captured",
-			"payload": {
-				"captured_id": capture_id,
-				"captured_type": captured.unit_type,
-				"by_unit_id": unit.id,
-				"at": [to_pos.x, to_pos.y],
-			},
-		})
+		(
+			events
+			. append(
+				{
+					"type": "unit_captured",
+					"payload":
+					{
+						"captured_id": capture_id,
+						"captured_type": captured.unit_type,
+						"by_unit_id": unit.id,
+						"at": [to_pos.x, to_pos.y],
+					},
+				}
+			)
+		)
 
 	# Move primary unit
 	unit.pos = to_pos
@@ -176,10 +193,15 @@ func apply_base_action(staged: MatchState, action: Dictionary) -> Array[Dictiona
 	var promo: String = str(cand.get("promotion", ""))
 	if not promo.is_empty():
 		unit.unit_type = promo
-		events.append({
-			"type": "unit_promoted",
-			"payload": {"unit_id": unit.id, "new_type": promo},
-		})
+		(
+			events
+			. append(
+				{
+					"type": "unit_promoted",
+					"payload": {"unit_id": unit.id, "new_type": promo},
+				}
+			)
+		)
 
 	# Update en passant target
 	staged.module_state["en_passant_target"] = []
@@ -193,17 +215,25 @@ func apply_base_action(staged: MatchState, action: Dictionary) -> Array[Dictiona
 	if is_pawn_move or is_capture:
 		staged.module_state["halfmove_clock"] = 0
 	else:
-		staged.module_state["halfmove_clock"] = int(staged.module_state.get("halfmove_clock", 0)) + 1
+		staged.module_state["halfmove_clock"] = (
+			int(staged.module_state.get("halfmove_clock", 0)) + 1
+		)
 
-	events.append({
-		"type": "unit_moved",
-		"payload": {
-			"unit_id": unit.id,
-			"actor": actor,
-			"from": [from_pos.x, from_pos.y],
-			"to": [to_pos.x, to_pos.y],
-		},
-	})
+	(
+		events
+		. append(
+			{
+				"type": "unit_moved",
+				"payload":
+				{
+					"unit_id": unit.id,
+					"actor": actor,
+					"from": [from_pos.x, from_pos.y],
+					"to": [to_pos.x, to_pos.y],
+				},
+			}
+		)
+	)
 
 	# Advance turn
 	if actor == ChessConstants.BLACK:
@@ -224,15 +254,21 @@ func validate_state_invariants(state: MatchState) -> ChaosResult:
 			elif u.controller_id == ChessConstants.BLACK:
 				black_kings += 1
 	if white_kings != 1 or black_kings != 1:
-		return ChaosResult.failure(
-			ErrorCodes.FINAL_VALIDATION_FAILED,
-			["Each side must have exactly 1 King (W=%d, B=%d)" % [white_kings, black_kings]],
+		return (
+			ChaosResult
+			. failure(
+				ErrorCodes.FINAL_VALIDATION_FAILED,
+				["Each side must have exactly 1 King (W=%d, B=%d)" % [white_kings, black_kings]],
+			)
 		)
 	var prev_actor: String = ChessConstants.opponent(state.current_actor)
 	if is_in_check(state, prev_actor):
-		return ChaosResult.failure(
-			ErrorCodes.FINAL_VALIDATION_FAILED,
-			["Moving side %s left own King in check." % prev_actor],
+		return (
+			ChaosResult
+			. failure(
+				ErrorCodes.FINAL_VALIDATION_FAILED,
+				["Moving side %s left own King in check." % prev_actor],
+			)
 		)
 	return ChaosResult.success()
 
@@ -314,36 +350,73 @@ func _is_move_king_safe(state: MatchState, actor: String, cand: Dictionary) -> b
 
 
 func _generate_unit_pseudo_moves(state: MatchState, unit: Unit) -> Array[Dictionary]:
+	var moves: Array[Dictionary] = []
 	match unit.unit_type:
 		ChessConstants.PAWN:
-			return _pawn_moves(state, unit)
+			moves = _pawn_moves(state, unit)
 		ChessConstants.KNIGHT:
-			return _step_moves(state, unit, [
-				Vector2i(1, 2), Vector2i(2, 1), Vector2i(2, -1), Vector2i(1, -2),
-				Vector2i(-1, -2), Vector2i(-2, -1), Vector2i(-2, 1), Vector2i(-1, 2),
-			])
+			moves = _step_moves(
+				state,
+				unit,
+				[
+					Vector2i(1, 2),
+					Vector2i(2, 1),
+					Vector2i(2, -1),
+					Vector2i(1, -2),
+					Vector2i(-1, -2),
+					Vector2i(-2, -1),
+					Vector2i(-2, 1),
+					Vector2i(-1, 2),
+				]
+			)
 		ChessConstants.BISHOP:
-			return _slide_moves(state, unit, [
-				Vector2i(1, 1), Vector2i(1, -1), Vector2i(-1, 1), Vector2i(-1, -1),
-			])
+			moves = _slide_moves(
+				state,
+				unit,
+				[
+					Vector2i(1, 1),
+					Vector2i(1, -1),
+					Vector2i(-1, 1),
+					Vector2i(-1, -1),
+				]
+			)
 		ChessConstants.ROOK:
-			return _slide_moves(state, unit, [
-				Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1),
-			])
+			moves = _slide_moves(
+				state,
+				unit,
+				[
+					Vector2i(1, 0),
+					Vector2i(-1, 0),
+					Vector2i(0, 1),
+					Vector2i(0, -1),
+				]
+			)
 		ChessConstants.QUEEN:
-			return _slide_moves(state, unit, [
-				Vector2i(1, 1), Vector2i(1, -1), Vector2i(-1, 1), Vector2i(-1, -1),
-				Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1),
-			])
+			moves = _slide_moves(
+				state,
+				unit,
+				[
+					Vector2i(1, 1),
+					Vector2i(1, -1),
+					Vector2i(-1, 1),
+					Vector2i(-1, -1),
+					Vector2i(1, 0),
+					Vector2i(-1, 0),
+					Vector2i(0, 1),
+					Vector2i(0, -1),
+				]
+			)
 		ChessConstants.KING:
-			return _king_moves(state, unit)
-	return []
+			moves = _king_moves(state, unit)
+	return moves
 
 
 func _pawn_moves(state: MatchState, unit: Unit) -> Array[Dictionary]:
 	var moves: Array[Dictionary] = []
 	var dir: int = -1 if unit.controller_id == ChessConstants.WHITE else 1
-	var promo_rank: int = 0 if unit.controller_id == ChessConstants.WHITE else state.board.height - 1
+	var promo_rank: int = (
+		0 if unit.controller_id == ChessConstants.WHITE else state.board.height - 1
+	)
 	var one_step: Vector2i = unit.pos + Vector2i(0, dir)
 	if state.board.is_walkable(one_step) and state.get_unit_at(one_step) == null:
 		_add_pawn_move_with_promo(moves, unit, one_step, promo_rank)
@@ -429,10 +502,20 @@ func _slide_moves(
 
 
 func _king_moves(state: MatchState, unit: Unit) -> Array[Dictionary]:
-	var moves: Array[Dictionary] = _step_moves(state, unit, [
-		Vector2i(1, 1), Vector2i(1, 0), Vector2i(1, -1), Vector2i(0, 1),
-		Vector2i(0, -1), Vector2i(-1, 1), Vector2i(-1, 0), Vector2i(-1, -1),
-	])
+	var moves: Array[Dictionary] = _step_moves(
+		state,
+		unit,
+		[
+			Vector2i(1, 1),
+			Vector2i(1, 0),
+			Vector2i(1, -1),
+			Vector2i(0, 1),
+			Vector2i(0, -1),
+			Vector2i(-1, 1),
+			Vector2i(-1, 0),
+			Vector2i(-1, -1),
+		]
+	)
 	if state.board.width == 8 and not unit.has_moved and not is_in_check(state, unit.controller_id):
 		var home_y: int = 7 if unit.controller_id == ChessConstants.WHITE else 0
 		if unit.pos == Vector2i(4, home_y):
@@ -480,23 +563,36 @@ func _is_square_attacked_by(state: MatchState, sq: Vector2i, attacker_side: Stri
 
 func _unit_attacks_square(state: MatchState, u: Unit, sq: Vector2i) -> bool:
 	var diff: Vector2i = sq - u.pos
+	var attacked: bool = false
 	match u.unit_type:
 		ChessConstants.PAWN:
 			var dir: int = -1 if u.controller_id == ChessConstants.WHITE else 1
-			return diff.y == dir and abs(diff.x) == 1
+			attacked = diff.y == dir and abs(diff.x) == 1
 		ChessConstants.KNIGHT:
-			return (abs(diff.x) == 1 and abs(diff.y) == 2) or (abs(diff.x) == 2 and abs(diff.y) == 1)
+			attacked = (
+				(abs(diff.x) == 1 and abs(diff.y) == 2) or (abs(diff.x) == 2 and abs(diff.y) == 1)
+			)
 		ChessConstants.KING:
-			return abs(diff.x) <= 1 and abs(diff.y) <= 1 and diff != Vector2i.ZERO
+			attacked = abs(diff.x) <= 1 and abs(diff.y) <= 1 and diff != Vector2i.ZERO
 		ChessConstants.BISHOP:
-			return abs(diff.x) == abs(diff.y) and diff != Vector2i.ZERO and _clear_line(state, u.pos, sq)
+			attacked = (
+				abs(diff.x) == abs(diff.y)
+				and diff != Vector2i.ZERO
+				and _clear_line(state, u.pos, sq)
+			)
 		ChessConstants.ROOK:
-			return (diff.x == 0 or diff.y == 0) and diff != Vector2i.ZERO and _clear_line(state, u.pos, sq)
+			attacked = (
+				(diff.x == 0 or diff.y == 0)
+				and diff != Vector2i.ZERO
+				and _clear_line(state, u.pos, sq)
+			)
 		ChessConstants.QUEEN:
 			var is_diag: bool = abs(diff.x) == abs(diff.y)
 			var is_line: bool = diff.x == 0 or diff.y == 0
-			return (is_diag or is_line) and diff != Vector2i.ZERO and _clear_line(state, u.pos, sq)
-	return false
+			attacked = (
+				(is_diag or is_line) and diff != Vector2i.ZERO and _clear_line(state, u.pos, sq)
+			)
+	return attacked
 
 
 func _clear_line(state: MatchState, from_pos: Vector2i, to_pos: Vector2i) -> bool:

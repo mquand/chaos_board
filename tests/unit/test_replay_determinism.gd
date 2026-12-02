@@ -7,7 +7,9 @@ func test_same_seed_and_actions_produce_identical_hashes_and_replay_verifies() -
 	var initial_state: MatchState = chess.create_initial_state({}, rng)
 	var initial_hash: String = initial_state.compute_hash()
 
-	var replay := ReplayLog.new(ChessConstants.MODULE_ID, ChessConstants.MODULE_VERSION, 4242, initial_hash)
+	var replay := ReplayLog.new(
+		ChessConstants.MODULE_ID, ChessConstants.MODULE_VERSION, 4242, initial_hash
+	)
 	var coord := TransactionCoordinator.new()
 	var state: MatchState = initial_state.duplicate_deep()
 
@@ -20,11 +22,14 @@ func test_same_seed_and_actions_produce_identical_hashes_and_replay_verifies() -
 
 	for m: Dictionary in moves:
 		var ver_before: int = state.state_version
-		var req := ActionRequest.new(
-			str(m["actor"]),
-			ChessModule.ACTION_MOVE,
-			{"unit_id": str(m["unit"]), "to": m["to"]},
-			ver_before,
+		var req := (
+			ActionRequest
+			. new(
+				str(m["actor"]),
+				ChessModule.ACTION_MOVE,
+				{"unit_id": str(m["unit"]), "to": m["to"]},
+				ver_before,
+			)
 		)
 		var out: Dictionary = coord.execute_action(state, req, chess)
 		var res: ActionResult = out["result"]

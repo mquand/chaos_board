@@ -15,14 +15,20 @@ func clear() -> void:
 
 func enqueue(effect: Dictionary, depth: int = 0) -> ChaosResult:
 	if depth >= MAX_CHAIN_DEPTH:
-		return ChaosResult.failure(
-			ErrorCodes.TRANSACTION_ABORTED,
-			["Effect chain depth limit exceeded (%d)" % MAX_CHAIN_DEPTH],
+		return (
+			ChaosResult
+			. failure(
+				ErrorCodes.TRANSACTION_ABORTED,
+				["Effect chain depth limit exceeded (%d)" % MAX_CHAIN_DEPTH],
+			)
 		)
 	if _trigger_count >= MAX_TRIGGERS:
-		return ChaosResult.failure(
-			ErrorCodes.TRANSACTION_ABORTED,
-			["Effect trigger count limit exceeded (%d)" % MAX_TRIGGERS],
+		return (
+			ChaosResult
+			. failure(
+				ErrorCodes.TRANSACTION_ABORTED,
+				["Effect trigger count limit exceeded (%d)" % MAX_TRIGGERS],
+			)
 		)
 	var item: Dictionary = effect.duplicate(true)
 	item["depth"] = depth
