@@ -11,6 +11,22 @@ const PIECE_VALUES: Dictionary = {
 }
 
 
+func choose_action_async(
+	state: MatchState,
+	actor: String,
+	game_module: ChessModule,
+	rule_engine: RuleEngine,
+	rng: SeededRNG,
+	on_complete: Callable,
+) -> void:
+	var snap: MatchState = state.duplicate_deep()
+	WorkerThreadPool.add_task(
+		func() -> void:
+			var req: ActionRequest = choose_action(snap, actor, game_module, rule_engine, rng)
+			on_complete.call_deferred(req)
+	)
+
+
 func choose_action(
 	state: MatchState,
 	actor: String,
@@ -24,11 +40,13 @@ func choose_action(
 	if candidates.is_empty():
 		return null
 
+	candidates = _order_candidates(state, candidates)
+
 	var best_score: int = -9999999
 	var best_cands: Array[Dictionary] = []
 
 	for cand: Dictionary in candidates:
-		var score: int = _evaluate_2ply(state, actor, cand, game_module, rule_engine)
+		var score: int = _evaluate_2ply(state, actor, cand, game_module, rule_engine, best_score)
 		if score > best_score:
 			best_score = score
 			best_cands = [cand]
@@ -56,59 +74,58 @@ func choose_action(
 	)
 
 
+func _order_candidates(state: MatchState, candidates: Array) -> Array:
+	var scored: Array[Dictionary] = []
+	for c: Dictionary in candidates:
+		var priority: int = 0
+		var cap_id: String = str(c.get("capture_unit_id", ""))
+		if not cap_id.is_empty() and state.units.has(cap_id):
+			var cap_u: Unit = state.units[cap_id] as Unit
+			priority += 1000 + int(PIECE_VALUES.get(cap_u.unit_type, 100))
+		if not str(c.get("promotion", "")).is_empty():
+			priority += 900
+		scored.append({"cand": c, "p": priority})
+	scored.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a["p"]) > int(b["p"]))
+	var ordered: Array = []
+	for item: Dictionary in scored:
+		ordered.append(item["cand"])
+	return ordered
+
+
 func _evaluate_2ply(
 	state: MatchState,
 	actor: String,
 	cand: Dictionary,
 	game_module: ChessModule,
 	rule_engine: RuleEngine,
+	alpha_cutoff: int,
 ) -> int:
-	var sim: MatchState = state.duplicate_deep()
-	var action_dict: Dictionary = {
-		"action_type": ChessModule.ACTION_MOVE,
-		"actor_id": actor,
-		"payload":
-		{
-			"unit_id": str(cand["unit_id"]),
-			"to": cand["to"],
-			"promotion": str(cand.get("promotion", "")),
-		},
-		"resolved_candidate": cand,
-	}
-	game_module.apply_base_action(sim, action_dict)
-
-	var obj: Dictionary = game_module.evaluate_objectives(sim)
-	if bool(obj.get("ended", false)):
-		if str(obj.get("winner_id", "")) == actor:
-			return 100000
-		return -50000 if not bool(obj.get("is_draw", false)) else 0
+	var sim: MatchState = state.duplicate_for_sim()
+	game_module.apply_sim_move(sim, actor, cand)
 
 	var enemy: String = ChessConstants.opponent(actor)
 	var enemy_moves: Array = game_module.generate_candidates(sim, enemy)
 	if rule_engine != null:
 		enemy_moves = rule_engine.transform_candidates(sim, enemy_moves)
 
-	# 2-ply tactical check: assume opponent picks their strongest material reply
-	var worst_score: int = _static_eval(sim, actor)
-	if not enemy_moves.is_empty():
-		worst_score = 9999999
-		for reply: Dictionary in enemy_moves:
-			var sim2: MatchState = sim.duplicate_deep()
-			var reply_dict: Dictionary = {
-				"action_type": ChessModule.ACTION_MOVE,
-				"actor_id": enemy,
-				"payload":
-				{
-					"unit_id": str(reply["unit_id"]),
-					"to": reply["to"],
-					"promotion": str(reply.get("promotion", "")),
-				},
-				"resolved_candidate": reply,
-			}
-			game_module.apply_base_action(sim2, reply_dict)
-			var s: int = _static_eval(sim2, actor)
-			if s < worst_score:
-				worst_score = s
+	if enemy_moves.is_empty():
+		if game_module.is_in_check(sim, enemy):
+			return 100000
+		return 0
+
+	enemy_moves = _order_candidates(sim, enemy_moves)
+
+	# Alpha-Beta 2-ply: stop searching this branch as soon as opponent finds a reply
+	# that scores worse than our current best_score (alpha_cutoff).
+	var worst_score: int = 9999999
+	for reply: Dictionary in enemy_moves:
+		var sim2: MatchState = sim.duplicate_for_sim()
+		game_module.apply_sim_move(sim2, enemy, reply)
+		var s: int = _static_eval(sim2, actor)
+		if s < worst_score:
+			worst_score = s
+		if worst_score < alpha_cutoff:
+			break
 	return worst_score
 
 

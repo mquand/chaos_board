@@ -15,7 +15,8 @@ var _selected_unit_id: String = ""
 var _legal_targets: Dictionary = {}
 var _pending_proposal: ProposalRecord = null
 var _pending_promo_target: Vector2i = Vector2i(-1, -1)
-var _tile_buttons: Dictionary = {}
+var _tile_views: Dictionary = {}
+var _bot_thinking: bool = false
 
 var _root_vbox: VBoxContainer
 var _lbl_title: Label
@@ -354,6 +355,7 @@ func _start_match(idx: int) -> void:
 	_selected_unit_id = ""
 	_legal_targets.clear()
 	_pending_proposal = null
+	_bot_thinking = false
 	_overlay.visible = false
 	_boss = BossRulebreaker.new()
 
@@ -375,7 +377,7 @@ func _start_match(idx: int) -> void:
 func _rebuild_board_grid() -> void:
 	for child: Node in _board_grid.get_children():
 		child.queue_free()
-	_tile_buttons.clear()
+	_tile_views.clear()
 	_board_grid.columns = _state.board.width
 	var tile_sz: int = 76 if _state.board.width <= 6 else 62
 
@@ -385,13 +387,55 @@ func _rebuild_board_grid() -> void:
 			var btn := Button.new()
 			btn.custom_minimum_size = Vector2(tile_sz, tile_sz)
 			btn.pressed.connect(_on_tile_pressed.bind(pos))
+
+			var sb := StyleBoxFlat.new()
+			btn.add_theme_stylebox_override("normal", sb)
+
+			var hazard := _make_pooled_tex(AssetCatalog.get_board_texture("tile_disappearing_warn"))
+			btn.add_child(hazard)
+
+			var cd_lbl := Label.new()
+			cd_lbl.position = Vector2(4, 2)
+			cd_lbl.visible = false
+			btn.add_child(cd_lbl)
+
+			var piece := _make_pooled_tex(null)
+			btn.add_child(piece)
+
+			var sel := _make_pooled_tex(AssetCatalog.get_board_texture("marker_selected"))
+			btn.add_child(sel)
+
+			var marker := _make_pooled_tex(null)
+			btn.add_child(marker)
+
 			_board_grid.add_child(btn)
-			_tile_buttons[GridBoard.pos_key(pos)] = btn
+			_tile_views[GridBoard.pos_key(pos)] = {
+				"btn": btn,
+				"style": sb,
+				"hazard": hazard,
+				"countdown": cd_lbl,
+				"piece": piece,
+				"selected": sel,
+				"marker": marker,
+			}
+
+
+func _make_pooled_tex(tex: Texture2D) -> TextureRect:
+	var tr := TextureRect.new()
+	tr.texture = tex
+	tr.visible = tex != null
+	tr.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return tr
 
 
 func _refresh_ui() -> void:
 	var actor_str: String = (
-		"YOUR TURN (White)" if _state.current_actor == ChessConstants.WHITE else "BOSS TURN (Black)"
+		"YOUR TURN (White)"
+		if _state.current_actor == ChessConstants.WHITE
+		else ("BOSS THINKING..." if _bot_thinking else "BOSS TURN (Black)")
 	)
 	_lbl_turn.text = "Turn %d — %s" % [_state.turn_index, actor_str]
 	_lbl_tokens.text = (
@@ -410,63 +454,57 @@ func _refresh_board_tiles() -> void:
 		for x: int in range(_state.board.width):
 			var pos := Vector2i(x, y)
 			var key: String = GridBoard.pos_key(pos)
-			var btn: Button = _tile_buttons[key] as Button
-			for c: Node in btn.get_children():
-				c.queue_free()
+			var view: Dictionary = _tile_views[key]
+			var sb: StyleBoxFlat = view["style"] as StyleBoxFlat
+			var hazard: TextureRect = view["hazard"] as TextureRect
+			var cd_lbl: Label = view["countdown"] as Label
+			var piece_tr: TextureRect = view["piece"] as TextureRect
+			var sel_tr: TextureRect = view["selected"] as TextureRect
+			var marker_tr: TextureRect = view["marker"] as TextureRect
 
 			var is_light: bool = (x + y) % 2 == 0
 			var t_state: int = _state.board.get_tile_state(pos)
-			var sb := StyleBoxFlat.new()
 			sb.bg_color = Color("#334155") if is_light else Color("#1e293b")
+			sb.set_border_width_all(0)
+			hazard.visible = false
+			cd_lbl.visible = false
+
 			if t_state == ChaosEnums.TileState.VOID:
 				sb.bg_color = Color("#020617")
-			elif (
-				t_state == ChaosEnums.TileState.DISAPPEARING_WARN
-				and _state.board.get_tile_countdown(pos) <= 1
-			):
-				sb.border_color = Color("#f97316")
-				sb.set_border_width_all(3)
-
-			if _legal_targets.has(key):
-				var cands: Array = _legal_targets[key]
-				if not str(cands[0].get("source_rule", "")).is_empty():
-					sb.border_color = Color("#22d3ee")
-					sb.set_border_width_all(3)
-
-			btn.add_theme_stylebox_override("normal", sb)
-
-			if t_state == ChaosEnums.TileState.VOID:
-				_add_tile_tex(btn, AssetCatalog.get_board_texture("tile_void"))
+				hazard.texture = AssetCatalog.get_board_texture("tile_void")
+				hazard.visible = true
 			elif t_state == ChaosEnums.TileState.DISAPPEARING_WARN:
-				_add_tile_tex(btn, AssetCatalog.get_board_texture("tile_disappearing_warn"))
-				var cd_lbl := Label.new()
-				cd_lbl.text = str(_state.board.get_tile_countdown(pos))
-				cd_lbl.position = Vector2(4, 2)
-				btn.add_child(cd_lbl)
-
-			var unit: Unit = _state.get_unit_at(pos)
-			if unit != null:
-				_add_tile_tex(
-					btn, AssetCatalog.get_piece_texture(unit.controller_id, unit.unit_type)
-				)
-				if unit.id == _selected_unit_id:
-					_add_tile_tex(btn, AssetCatalog.get_board_texture("marker_selected"))
+				hazard.texture = AssetCatalog.get_board_texture("tile_disappearing_warn")
+				hazard.visible = true
+				var cd: int = _state.board.get_tile_countdown(pos)
+				cd_lbl.text = str(cd)
+				cd_lbl.visible = true
+				if cd <= 1:
+					sb.border_color = Color("#f97316")
+					sb.set_border_width_all(3)
 
 			if _legal_targets.has(key):
 				var cands: Array = _legal_targets[key]
 				var is_cap: bool = not str(cands[0].get("capture_unit_id", "")).is_empty()
 				var m_name: String = "marker_capture" if is_cap else "marker_legal_move"
-				_add_tile_tex(btn, AssetCatalog.get_board_texture(m_name))
+				marker_tr.texture = AssetCatalog.get_board_texture(m_name)
+				marker_tr.visible = true
+				if not str(cands[0].get("source_rule", "")).is_empty():
+					sb.border_color = Color("#22d3ee")
+					sb.set_border_width_all(3)
+			else:
+				marker_tr.visible = false
 
-
-func _add_tile_tex(btn: Button, tex: Texture2D) -> void:
-	var tr := TextureRect.new()
-	tr.texture = tex
-	tr.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	btn.add_child(tr)
+			var unit: Unit = _state.get_unit_at(pos)
+			if unit != null:
+				piece_tr.texture = AssetCatalog.get_piece_texture(
+					unit.controller_id, unit.unit_type
+				)
+				piece_tr.visible = true
+				sel_tr.visible = (unit.id == _selected_unit_id)
+			else:
+				piece_tr.visible = false
+				sel_tr.visible = false
 
 
 func _refresh_rule_inspector() -> void:
@@ -497,7 +535,7 @@ func _refresh_rule_inspector() -> void:
 
 
 func _on_tile_pressed(pos: Vector2i) -> void:
-	if _state.phase == ChaosEnums.MatchPhase.MATCH_END:
+	if _state.phase == ChaosEnums.MatchPhase.MATCH_END or _bot_thinking:
 		return
 	if _state.current_actor != ChessConstants.WHITE or _pending_proposal != null:
 		return
@@ -619,7 +657,23 @@ func _on_ignore_pressed() -> void:
 
 func _execute_bot_move() -> void:
 	ChallengeManager.tick_bluff_lock(_state)
-	var req: ActionRequest = _bot.choose_action(_state, ChessConstants.BLACK, _chess, _engine, _rng)
+	_bot_thinking = true
+	_refresh_ui()
+	(
+		_bot
+		. choose_action_async(
+			_state,
+			ChessConstants.BLACK,
+			_chess,
+			_engine,
+			_rng,
+			Callable(self, "_on_bot_action_ready"),
+		)
+	)
+
+
+func _on_bot_action_ready(req: ActionRequest) -> void:
+	_bot_thinking = false
 	if req == null:
 		_refresh_ui()
 		return
@@ -640,8 +694,44 @@ func _handle_committed_events(events: Array[GameEvent], fallback_msg: String) ->
 		_boss.observe_player_action(ev.event_type)
 		if ev.event_type == "unit_captured":
 			captured = true
+		elif ev.event_type == "unit_moved":
+			_animate_move_ghost(ev.payload)
 	_play_sfx("piece_capture" if captured else "piece_move")
 	_append_log(fallback_msg)
+
+
+func _animate_move_ghost(payload: Dictionary) -> void:
+	var from_arr: Array = payload.get("from", [])
+	var to_arr: Array = payload.get("to", [])
+	if from_arr.size() < 2 or to_arr.size() < 2:
+		return
+	var from_k: String = GridBoard.pos_key(Vector2i(int(from_arr[0]), int(from_arr[1])))
+	var to_k: String = GridBoard.pos_key(Vector2i(int(to_arr[0]), int(to_arr[1])))
+	if not _tile_views.has(from_k) or not _tile_views.has(to_k):
+		return
+	var actor: String = str(payload.get("actor", ChessConstants.WHITE))
+	var to_pos := Vector2i(int(to_arr[0]), int(to_arr[1]))
+	var unit: Unit = _state.get_unit_at(to_pos)
+	if unit == null:
+		return
+	var from_btn: Button = _tile_views[from_k]["btn"] as Button
+	var to_btn: Button = _tile_views[to_k]["btn"] as Button
+	var ghost := TextureRect.new()
+	ghost.texture = AssetCatalog.get_piece_texture(actor, unit.unit_type)
+	ghost.size = to_btn.size
+	ghost.global_position = from_btn.global_position
+	ghost.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	ghost.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	ghost.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(ghost)
+	var tw := create_tween()
+	(
+		tw
+		. tween_property(ghost, "global_position", to_btn.global_position, 0.12)
+		. set_trans(Tween.TRANS_CUBIC)
+		. set_ease(Tween.EASE_OUT)
+	)
+	tw.tween_callback(ghost.queue_free)
 
 
 func _trigger_juice_banner(text: String, border_col: Color) -> void:

@@ -332,7 +332,12 @@ func _find_king_pos(state: MatchState, side: String) -> Vector2i:
 
 
 func _is_move_king_safe(state: MatchState, actor: String, cand: Dictionary) -> bool:
-	var sim: MatchState = state.duplicate_deep()
+	var sim: MatchState = state.duplicate_for_sim()
+	apply_sim_move(sim, actor, cand)
+	return not is_in_check(sim, actor)
+
+
+func apply_sim_move(sim: MatchState, actor: String, cand: Dictionary) -> void:
 	var unit: Unit = sim.units[str(cand["unit_id"])] as Unit
 	var capture_id: String = str(cand.get("capture_unit_id", ""))
 	if capture_id.is_empty():
@@ -342,11 +347,16 @@ func _is_move_king_safe(state: MatchState, actor: String, cand: Dictionary) -> b
 	if not capture_id.is_empty():
 		sim.units.erase(capture_id)
 	unit.pos = _to_vec2i(cand["to"])
+	unit.has_moved = true
+	var promo: String = str(cand.get("promotion", ""))
+	if not promo.is_empty():
+		unit.unit_type = promo
 	var rook_id: String = str(cand.get("castling_rook_id", ""))
 	if not rook_id.is_empty() and sim.units.has(rook_id):
 		var rook: Unit = sim.units[rook_id] as Unit
 		rook.pos = _to_vec2i(cand["castling_rook_to"])
-	return not is_in_check(sim, actor)
+		rook.has_moved = true
+	sim.current_actor = ChessConstants.opponent(actor)
 
 
 func _generate_unit_pseudo_moves(state: MatchState, unit: Unit) -> Array[Dictionary]:

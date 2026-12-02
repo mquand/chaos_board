@@ -49,6 +49,30 @@ func duplicate_deep() -> MatchState:
 	return copy
 
 
+func duplicate_for_sim() -> MatchState:
+	var copy := MatchState.new()
+	copy.match_id = match_id
+	copy.module_id = module_id
+	copy.module_version = module_version
+	copy.state_version = state_version
+	copy.phase = phase
+	copy.turn_index = turn_index
+	copy.current_actor = current_actor
+	# Read-only reference to board & rules during non-mutating search
+	copy.board = board
+	copy.units = {}
+	for uid: String in units.keys():
+		var u: Unit = units[uid] as Unit
+		copy.units[uid] = u.duplicate_deep()
+	copy.active_rules = active_rules
+	copy.module_state = {
+		"en_passant_target": module_state.get("en_passant_target", []),
+		"en_passant_victim_id": module_state.get("en_passant_victim_id", ""),
+		"halfmove_clock": module_state.get("halfmove_clock", 0),
+	}
+	return copy
+
+
 func get_unit_at(pos: Vector2i) -> Unit:
 	for uid: String in units.keys():
 		var u: Unit = units[uid] as Unit
