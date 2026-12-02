@@ -17,6 +17,7 @@ var _pending_proposal: ProposalRecord = null
 var _pending_promo_target: Vector2i = Vector2i(-1, -1)
 var _tile_buttons: Dictionary = {}
 
+var _root_vbox: VBoxContainer
 var _lbl_title: Label
 var _lbl_turn: Label
 var _lbl_tokens: Label
@@ -32,14 +33,48 @@ var _lbl_verdict: Label
 var _log_label: RichTextLabel
 var _overlay: ColorRect
 var _overlay_box: VBoxContainer
+var _banner_panel: PanelContainer
+var _banner_label: Label
 var _sfx_player: AudioStreamPlayer
 
 
 func _ready() -> void:
 	ChaosRulesMVP.register_all(_engine)
 	_coord.set_effect_handler(Callable(ChaosRulesMVP, "handle_effect"))
+	_apply_tabletop_theme()
 	_build_ui()
 	_start_match(1)
+	_show_title_screen()
+
+
+func _apply_tabletop_theme() -> void:
+	var th := Theme.new()
+	var panel_sb := StyleBoxFlat.new()
+	panel_sb.bg_color = Color("#111827")
+	panel_sb.border_color = Color("#334155")
+	panel_sb.set_border_width_all(2)
+	panel_sb.set_corner_radius_all(8)
+	panel_sb.set_content_margin_all(12)
+	th.set_stylebox("panel", "PanelContainer", panel_sb)
+
+	var btn_norm := StyleBoxFlat.new()
+	btn_norm.bg_color = Color("#1e293b")
+	btn_norm.border_color = Color("#475569")
+	btn_norm.set_border_width_all(2)
+	btn_norm.set_corner_radius_all(6)
+	btn_norm.set_content_margin_all(8)
+	th.set_stylebox("normal", "Button", btn_norm)
+
+	var btn_hover := btn_norm.duplicate() as StyleBoxFlat
+	btn_hover.bg_color = Color("#334155")
+	btn_hover.border_color = Color("#f59e0b")
+	th.set_stylebox("hover", "Button", btn_hover)
+
+	var btn_pressed := btn_norm.duplicate() as StyleBoxFlat
+	btn_pressed.bg_color = Color("#0f172a")
+	th.set_stylebox("pressed", "Button", btn_pressed)
+
+	theme = th
 
 
 func _build_ui() -> void:
@@ -48,26 +83,27 @@ func _build_ui() -> void:
 	add_child(_sfx_player)
 
 	var bg := ColorRect.new()
-	bg.color = Color("#0f172a")
+	bg.color = Color("#090d16")
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
 
-	var root_vbox := VBoxContainer.new()
-	root_vbox.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	root_vbox.add_theme_constant_override("separation", 10)
-	add_child(root_vbox)
+	_root_vbox = VBoxContainer.new()
+	_root_vbox.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_root_vbox.add_theme_constant_override("separation", 10)
+	add_child(_root_vbox)
 
-	_build_top_bar(root_vbox)
+	_build_top_bar(_root_vbox)
 
 	var main_hbox := HBoxContainer.new()
 	main_hbox.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	main_hbox.add_theme_constant_override("separation", 12)
-	root_vbox.add_child(main_hbox)
+	_root_vbox.add_child(main_hbox)
 
 	_build_left_rail(main_hbox)
 	_build_center_board(main_hbox)
 	_build_right_rail(main_hbox)
 	_build_overlay()
+	_build_juice_banner()
 
 
 func _build_top_bar(parent: VBoxContainer) -> void:
@@ -80,6 +116,7 @@ func _build_top_bar(parent: VBoxContainer) -> void:
 	_lbl_title = Label.new()
 	_lbl_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_lbl_title.add_theme_font_size_override("font_size", 18)
+	_lbl_title.add_theme_color_override("font_color", Color("#fbbf24"))
 	hbox.add_child(_lbl_title)
 
 	_lbl_turn = Label.new()
@@ -93,6 +130,7 @@ func _build_top_bar(parent: VBoxContainer) -> void:
 	hbox.add_child(tok_icon)
 
 	_lbl_tokens = Label.new()
+	_lbl_tokens.add_theme_color_override("font_color", Color("#fde047"))
 	hbox.add_child(_lbl_tokens)
 
 	var btn_restart := Button.new()
@@ -106,16 +144,17 @@ func _build_left_rail(parent: HBoxContainer) -> void:
 	panel.custom_minimum_size = Vector2(300, 0)
 	parent.add_child(panel)
 	var vbox := VBoxContainer.new()
-	vbox.add_theme_constant_override("separation", 8)
+	vbox.add_theme_constant_override("separation", 10)
 	panel.add_child(vbox)
 
 	var hdr := Label.new()
 	hdr.text = "RULE INSPECTOR"
 	hdr.add_theme_font_size_override("font_size", 16)
+	hdr.add_theme_color_override("font_color", Color("#34d399"))
 	vbox.add_child(hdr)
 
 	_rules_box = VBoxContainer.new()
-	_rules_box.add_theme_constant_override("separation", 8)
+	_rules_box.add_theme_constant_override("separation", 10)
 	vbox.add_child(_rules_box)
 
 
@@ -133,7 +172,7 @@ func _build_center_board(parent: HBoxContainer) -> void:
 
 func _build_right_rail(parent: HBoxContainer) -> void:
 	var panel := PanelContainer.new()
-	panel.custom_minimum_size = Vector2(340, 0)
+	panel.custom_minimum_size = Vector2(350, 0)
 	parent.add_child(panel)
 	var vbox := VBoxContainer.new()
 	vbox.add_theme_constant_override("separation", 8)
@@ -154,14 +193,23 @@ func _build_right_rail(parent: HBoxContainer) -> void:
 	var b_name := Label.new()
 	b_name.text = "THE RULEBREAKER"
 	b_name.add_theme_font_size_override("font_size", 16)
+	b_name.add_theme_color_override("font_color", Color("#f87171"))
 	boss_info.add_child(b_name)
 	var b_sub := Label.new()
-	b_sub.text = "Boss AI (Bluff & Fine Print)"
+	b_sub.text = "Boss AI — Bluff & Fine Print"
 	boss_info.add_child(b_sub)
 
 	_boss_claim_box = PanelContainer.new()
+	var claim_sb := StyleBoxFlat.new()
+	claim_sb.bg_color = Color("#2a1215")
+	claim_sb.border_color = Color("#ef4444")
+	claim_sb.set_border_width_all(2)
+	claim_sb.set_corner_radius_all(6)
+	claim_sb.set_content_margin_all(10)
+	_boss_claim_box.add_theme_stylebox_override("panel", claim_sb)
 	vbox.add_child(_boss_claim_box)
 	var c_vbox := VBoxContainer.new()
+	c_vbox.add_theme_constant_override("separation", 6)
 	_boss_claim_box.add_child(c_vbox)
 
 	var claim_hdr := HBoxContainer.new()
@@ -173,6 +221,7 @@ func _build_right_rail(parent: HBoxContainer) -> void:
 	claim_hdr.add_child(claim_icon)
 	var claim_tag := Label.new()
 	claim_tag.text = "BOSS CLAIM (UNVERIFIED)"
+	claim_tag.add_theme_color_override("font_color", Color("#fca5a5"))
 	claim_hdr.add_child(claim_tag)
 
 	_lbl_boss_claim = Label.new()
@@ -181,13 +230,14 @@ func _build_right_rail(parent: HBoxContainer) -> void:
 
 	_lbl_boss_tell = Label.new()
 	_lbl_boss_tell.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_lbl_boss_tell.add_theme_color_override("font_color", Color("#fcd34d"))
 	c_vbox.add_child(_lbl_boss_tell)
 
 	var btn_row := HBoxContainer.new()
 	btn_row.add_theme_constant_override("separation", 8)
 	c_vbox.add_child(btn_row)
 	_btn_challenge = Button.new()
-	_btn_challenge.text = "CHALLENGE (1 Token)"
+	_btn_challenge.text = "CHALLENGE! (1 Token)"
 	_btn_challenge.pressed.connect(_on_challenge_pressed)
 	btn_row.add_child(_btn_challenge)
 
@@ -198,6 +248,7 @@ func _build_right_rail(parent: HBoxContainer) -> void:
 
 	_lbl_verdict = Label.new()
 	_lbl_verdict.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_lbl_verdict.add_theme_color_override("font_color", Color("#a7f3d0"))
 	vbox.add_child(_lbl_verdict)
 
 	var log_hdr := Label.new()
@@ -212,7 +263,7 @@ func _build_right_rail(parent: HBoxContainer) -> void:
 
 func _build_overlay() -> void:
 	_overlay = ColorRect.new()
-	_overlay.color = Color(0, 0, 0, 0.72)
+	_overlay.color = Color(0, 0, 0, 0.78)
 	_overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_overlay.visible = false
 	add_child(_overlay)
@@ -222,12 +273,73 @@ func _build_overlay() -> void:
 	_overlay.add_child(center)
 
 	var panel := PanelContainer.new()
-	panel.custom_minimum_size = Vector2(480, 260)
+	panel.custom_minimum_size = Vector2(540, 280)
 	center.add_child(panel)
 
 	_overlay_box = VBoxContainer.new()
 	_overlay_box.add_theme_constant_override("separation", 12)
 	panel.add_child(_overlay_box)
+
+
+func _build_juice_banner() -> void:
+	_banner_panel = PanelContainer.new()
+	_banner_panel.visible = false
+	_banner_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_banner_panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	_banner_panel.custom_minimum_size = Vector2(460, 72)
+	add_child(_banner_panel)
+
+	_banner_label = Label.new()
+	_banner_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_banner_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_banner_label.add_theme_font_size_override("font_size", 28)
+	_banner_panel.add_child(_banner_label)
+
+
+func _show_title_screen() -> void:
+	_clear_overlay()
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 16)
+	_overlay_box.add_child(row)
+
+	var icon_tr := TextureRect.new()
+	icon_tr.texture = load("res://icon.svg") as Texture2D
+	icon_tr.custom_minimum_size = Vector2(88, 88)
+	icon_tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon_tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	row.add_child(icon_tr)
+
+	var title_col := VBoxContainer.new()
+	row.add_child(title_col)
+	var h1 := Label.new()
+	h1.text = "CHAOS BOARD"
+	h1.add_theme_font_size_override("font_size", 28)
+	h1.add_theme_color_override("font_color", Color("#fbbf24"))
+	title_col.add_child(h1)
+	var tag := Label.new()
+	tag.text = "The rules are part of the battlefield."
+	tag.add_theme_color_override("font_color", Color("#cbd5e1"))
+	title_col.add_child(tag)
+
+	var guide := Label.new()
+	guide.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	guide.text = (
+		"HOW TO PLAY (15s):\n"
+		+ "1. Play Chess — Cyan tiles show extra moves granted by Chaos Rules.\n"
+		+ "2. Watch collapsing tiles (3-2-1) and check the Rule Inspector.\n"
+		+ "3. When The Rulebreaker bluffs, hit CHALLENGE! to lock & steal their Fine Print."
+	)
+	_overlay_box.add_child(guide)
+
+	var btn_start := Button.new()
+	btn_start.text = "START CHAOS RUN (3 Matches)"
+	btn_start.pressed.connect(
+		func() -> void:
+			_overlay.visible = false
+			_play_sfx("ui_click")
+	)
+	_overlay_box.add_child(btn_start)
+	_overlay.visible = true
 
 
 func _start_match(idx: int) -> void:
@@ -290,17 +402,30 @@ func _refresh_board_tiles() -> void:
 	for y: int in range(_state.board.height):
 		for x: int in range(_state.board.width):
 			var pos := Vector2i(x, y)
-			var btn: Button = _tile_buttons[GridBoard.pos_key(pos)] as Button
+			var key: String = GridBoard.pos_key(pos)
+			var btn: Button = _tile_buttons[key] as Button
 			for c: Node in btn.get_children():
 				c.queue_free()
 
 			var is_light: bool = (x + y) % 2 == 0
 			var t_state: int = _state.board.get_tile_state(pos)
-			var bg_col: Color = Color("#334155") if is_light else Color("#1e293b")
-			if t_state == ChaosEnums.TileState.VOID:
-				bg_col = Color("#020617")
 			var sb := StyleBoxFlat.new()
-			sb.bg_color = bg_col
+			sb.bg_color = Color("#334155") if is_light else Color("#1e293b")
+			if t_state == ChaosEnums.TileState.VOID:
+				sb.bg_color = Color("#020617")
+			elif (
+				t_state == ChaosEnums.TileState.DISAPPEARING_WARN
+				and _state.board.get_tile_countdown(pos) <= 1
+			):
+				sb.border_color = Color("#f97316")
+				sb.set_border_width_all(3)
+
+			if _legal_targets.has(key):
+				var cands: Array = _legal_targets[key]
+				if not str(cands[0].get("source_rule", "")).is_empty():
+					sb.border_color = Color("#22d3ee")
+					sb.set_border_width_all(3)
+
 			btn.add_theme_stylebox_override("normal", sb)
 
 			if t_state == ChaosEnums.TileState.VOID:
@@ -320,7 +445,6 @@ func _refresh_board_tiles() -> void:
 				if unit.id == _selected_unit_id:
 					_add_tile_tex(btn, AssetCatalog.get_board_texture("marker_selected"))
 
-			var key: String = GridBoard.pos_key(pos)
 			if _legal_targets.has(key):
 				var cands: Array = _legal_targets[key]
 				var is_cap: bool = not str(cands[0].get("capture_unit_id", "")).is_empty()
@@ -353,6 +477,8 @@ func _refresh_rule_inspector() -> void:
 		var title := Label.new()
 		var tag: String = " [STOLEN!]" if bool(r["stolen_by_player"]) else ""
 		title.text = "%s%s" % [str(r["display_name"]), tag]
+		if bool(r["stolen_by_player"]):
+			title.add_theme_color_override("font_color", Color("#22d3ee"))
 		row.add_child(title)
 		card.add_child(row)
 
@@ -456,10 +582,13 @@ func _on_challenge_pressed() -> void:
 		var extra: String = " + STOLE FINE PRINT!" if bool(res["fine_print_stolen"]) else ""
 		_lbl_verdict.text = "CHALLENGE SUCCESS! Boss bluff locked 2 turns%s" % extra
 		_append_log("Challenge SUCCESS! (%s)" % _pending_proposal.verdict_reason)
+		_trigger_juice_banner("CAUGHT LYING!%s" % extra, Color("#10b981"))
+		_shake_root()
 	else:
 		_boss_portrait.texture = AssetCatalog.get_boss_portrait("neutral")
 		_lbl_verdict.text = "Challenge FAILED (-1 Token). Claim was true."
 		_append_log("Challenge FAILED (-1 Token).")
+		_trigger_juice_banner("CLAIM WAS TRUE! (-1 Token)", Color("#ef4444"))
 	_pending_proposal = null
 	_boss_claim_box.visible = false
 	_refresh_ui()
@@ -506,6 +635,29 @@ func _handle_committed_events(events: Array[GameEvent], fallback_msg: String) ->
 			captured = true
 	_play_sfx("piece_capture" if captured else "piece_move")
 	_append_log(fallback_msg)
+
+
+func _trigger_juice_banner(text: String, border_col: Color) -> void:
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color("#0f172a")
+	sb.border_color = border_col
+	sb.set_border_width_all(4)
+	sb.set_corner_radius_all(10)
+	_banner_panel.add_theme_stylebox_override("panel", sb)
+	_banner_label.text = text
+	_banner_label.add_theme_color_override("font_color", border_col)
+	_banner_panel.visible = true
+	_banner_panel.modulate = Color(1, 1, 1, 1)
+	var tw := create_tween()
+	tw.tween_interval(0.9)
+	tw.tween_property(_banner_panel, "modulate:a", 0.0, 0.35)
+	tw.tween_callback(func() -> void: _banner_panel.visible = false)
+
+
+func _shake_root() -> void:
+	var tw := create_tween()
+	for offset_x: float in [-8.0, 8.0, -5.0, 5.0, 0.0]:
+		tw.tween_property(_root_vbox, "position:x", offset_x, 0.04)
 
 
 func _show_promotion_overlay() -> void:

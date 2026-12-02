@@ -6,6 +6,7 @@
 
 ## 1. Tài liệu khóa phạm vi thực thi (Đọc đầu tiên)
 - [MVP_LOCK.md](MVP_LOCK.md) — **Nguồn chuẩn để code Phase 1 (Vertical Slice):** phạm vi khóa cứng, 3 Chaos Rules mẫu, 1 Boss (*The Rulebreaker*), bảng cân bằng Challenge Economy và 3 cột mốc thi công.
+- [DEMO_VISION.md](DEMO_VISION.md) — **Định hướng nâng cấp Public Demo:** 5 trụ cột tạo độ cuốn, Juice, Show Don't Tell & UI Tricks.
 
 ## 2. Tổng quan dự án (Tầm nhìn gốc)
 - [GDD.md](GDD.md) — Game Design Document v0.2 (bức tranh tổng thể dài hạn).
