@@ -14,3 +14,11 @@ Toàn bộ code và tài liệu thiết kế cũ (*Rulebreaker / Chaos Amalgam 6
      - `8` Boss Roguelike Campaign theo 3 Hồi mang luật gian lận (*Kaiji / Liar Game / Inscryption*)
      - Bản đồ 40 tầng *Ascent Lattice*, `10` Sự kiện Tâm lý chiến, Chợ Đen / Lò Rèn / Bàn Khắc Chữ / Tín Dụng Đen, Cân bằng kinh tế và `15` phán quyết FAQ xử lý biên.
    - **Mẫu phụ đi kèm trong tài liệu:** `#3 Veiled Court` (`80.5/90`) và `#2 Samsara Shogi` (`76.5/90`).
+
+## Phương án triển khai chi tiết (`docs/options/`)
+
+Hai phương án kết hợp & tinh chỉnh sẵn sàng để chọn trước khi dựng code GDScript 2.0:
+
+1. **[Tổng quan & So sánh 2 Phương án](options/README.md)**
+2. **[Phương án A — Crownbreaker Hybrid](options/OPTION_A_CROWNBREAKER_HYBRID.md)**: Core combat *Crownbreaker* (nổ điểm 6×6 + Greedy Intent AI) cấy tầng Meta (*Tử Trận*, *Piece Foundry*, *Pre-Match Ante*, Bản đồ 3 Hồi, 10 Sự Kiện & Boss) từ *Sovereign's Ante*.
+3. **[Phương án B — Sovereign's Ante Refined](options/OPTION_B_SOVEREIGNS_ANTE_REFINED.md)**: Giữ trọn rulebook 4 pha cược HP của *Sovereign's Ante*, cấy *AI Tells + Intent Overlay*, *Tactical Preview* và kỷ luật phân kỳ *MVP Act 1* từ *Crownbreaker*.

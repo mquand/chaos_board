@@ -27,6 +27,9 @@ jobs:
               "docs/README.md",
               "docs/DESIGN_1_CROWNBREAKER.md",
               "docs/DESIGN_2_SOVEREIGNS_ANTE.md",
+              "docs/options/README.md",
+              "docs/options/OPTION_A_CROWNBREAKER_HYBRID.md",
+              "docs/options/OPTION_B_SOVEREIGNS_ANTE_REFINED.md",
           ]
           for rel in roots:
               assert os.path.exists(rel), f"Missing required doc: {rel}"

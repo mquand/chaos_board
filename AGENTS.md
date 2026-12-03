@@ -4,10 +4,11 @@ Repository **CHAOS BOARD** đã được reset sạch khỏi toàn bộ code và
 
 ## 1. Nguồn chân lý hiện tại (Source of Truth)
 
-Mọi thiết kế và triển khai mới phải xuất phát từ **2 tài liệu tham chiếu chính**:
+Mọi thiết kế và triển khai mới phải xuất phát từ **2 tài liệu tham chiếu chính** và **thư mục phương án chi tiết**:
 1. [docs/DESIGN_1_CROWNBREAKER.md](docs/DESIGN_1_CROWNBREAKER.md) — **Crownbreaker: Debt & Gambit** (+ *Phantom Crown*, *Lawbreaker Chess*).
 2. [docs/DESIGN_2_SOVEREIGNS_ANTE.md](docs/DESIGN_2_SOVEREIGNS_ANTE.md) — **Sovereign's Ante** (+ *Veiled Court*, *Samsara Shogi*).
-3. [docs/README.md](docs/README.md) — Chỉ mục tóm tắt 2 mẫu.
+3. [docs/options/README.md](docs/options/README.md) — So sánh & chi tiết **Phương án A** ([OPTION_A_CROWNBREAKER_HYBRID.md](docs/options/OPTION_A_CROWNBREAKER_HYBRID.md)) và **Phương án B** ([OPTION_B_SOVEREIGNS_ANTE_REFINED.md](docs/options/OPTION_B_SOVEREIGNS_ANTE_REFINED.md)).
+4. [docs/README.md](docs/README.md) — Chỉ mục tóm tắt.
 
 ## 2. Trạng thái Codebase & Quy tắc trước khi code
 
