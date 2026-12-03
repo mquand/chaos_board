@@ -21,15 +21,22 @@ jobs:
         run: |
           python3 - << 'EOF'
           import os, re, urllib.parse
-          roots = ["README.md", "AGENTS.md", "docs/README.md", "docs/MVP_LOCK.md", "docs/GDD.md"]
+          roots = [
+              "README.md",
+              "AGENTS.md",
+              "docs/README.md",
+              "docs/DESIGN_1_CROWNBREAKER.md",
+              "docs/DESIGN_2_SOVEREIGNS_ANTE.md",
+          ]
           for rel in roots:
+              assert os.path.exists(rel), f"Missing required doc: {rel}"
               base = os.path.dirname(os.path.abspath(rel))
               with open(rel, encoding="utf-8") as f:
                   text = f.read()
               links = re.findall(r"\[([^\]]+)\]\(([^)]+)\)", text)
               missing = [
                   t for _, t in links
-                  if not t.startswith("http") and not os.path.exists(os.path.join(base, urllib.parse.unquote(t)))
+                  if not t.startswith(("http://", "https://", "#")) and not os.path.exists(os.path.join(base, urllib.parse.unquote(t)))
               ]
               print(f"{rel}: {len(links)} links, missing={len(missing)}")
               assert not missing, f"Broken links in {rel}: {missing}"
@@ -42,19 +49,31 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Check for GDScript files
+        id: check_gd
+        run: |
+          if find . -path ./addons -prune -o -name '*.gd' -print | grep -q .; then
+            echo "has_gd=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_gd=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Set up Python
+        if: steps.check_gd.outputs.has_gd == 'true'
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
       - name: Install gdtoolkit
+        if: steps.check_gd.outputs.has_gd == 'true'
         run: pip install "gdtoolkit==4.*"
 
-      - name: Check GDScript formatting
-        run: gdformat --check core modules content systems ui tests
-
-      - name: Run gdlint
-        run: gdlint core modules content systems ui tests
+      - name: Check GDScript formatting & lint
+        if: steps.check_gd.outputs.has_gd == 'true'
+        run: |
+          mapfile -t GD_FILES < <(find . -path ./addons -prune -o -name '*.gd' -print)
+          gdformat --check "${GD_FILES[@]}"
+          gdlint "${GD_FILES[@]}"
 
   godot-tests:
     name: Run GUT Headless Tests
@@ -63,14 +82,26 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Check for GUT test files
+        id: check_tests
+        run: |
+          if [ -d tests ] && find tests -name 'test_*.gd' | grep -q .; then
+            echo "has_tests=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_tests=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Setup Godot 4.7.2
+        if: steps.check_tests.outputs.has_tests == 'true'
         uses: chickensoft-games/setup-godot@v2
         with:
           version: 4.7.2
           use-dotnet: false
 
       - name: Import Godot project
+        if: steps.check_tests.outputs.has_tests == 'true'
         run: timeout 60 godot --headless --path . --import --quit || true
 
       - name: Run GUT test suite
+        if: steps.check_tests.outputs.has_tests == 'true'
         run: timeout 60 godot --headless --path . -s addons/gut/gut_cmdln.gd -gconfig=res://.gutconfig.json -gexit

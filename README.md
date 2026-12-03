@@ -1,38 +1,25 @@
 # chaos_board
 
-**CHAOS BOARD** — *The rules are part of the battlefield.*
+**CHAOS BOARD** — Dự án game chiến thuật bàn cờ `6×6` kết hợp Roguelite, nổ hệ số combo và đấu trí tâm lý (Godot 4 + GDScript).
 
-Game chiến thuật bàn cờ kết hợp Roguelite, thao túng luật và mind-game (PC, Godot 4 + GDScript).
+> **Trạng thái hiện tại:** Toàn bộ code và thiết kế cũ đã được xóa sạch để làm mới hoàn toàn, lấy **2 mẫu thiết kế** trong `docs/` làm nền tảng chính.
 
-## Tài liệu thiết kế
+## 2 Bản Thiết Kế Nền Tảng
 
-- **[MVP Lock & Vertical Slice Contract](docs/MVP_LOCK.md)** — **Nguồn chuẩn triển khai Phase 1** (Chess + 3 Chaos Rules + *The Rulebreaker* + Challenge Economy + 3 cột mốc build).
-- [Chỉ mục tài liệu (`docs/README.md`)](docs/README.md) — Phân tầng toàn bộ 32 file đặc tả thành `core/`, `production/` và `deferred/`.
-- [Game Design Document (GDD v0.2)](docs/GDD.md) — Tầm nhìn tổng thể dài hạn.
+- **[docs/DESIGN_1_CROWNBREAKER.md](docs/DESIGN_1_CROWNBREAKER.md)** — **Crownbreaker: Debt & Gambit** (PvE *Balatro × Chess × Into the Breach*) + *Phantom Crown* & *Lawbreaker Chess*.
+- **[docs/DESIGN_2_SOVEREIGNS_ANTE.md](docs/DESIGN_2_SOVEREIGNS_ANTE.md)** — **Sovereign's Ante** (Rulebook hoàn chỉnh, *Ante đặt cược HP*, `20` thẻ Lệnh, `12` Relics, `4+1` Vua, `8` Boss Roguelike, Map 40 tầng, `10` Sự kiện tâm lý, Chợ Đen / Lò Rèn, `15` FAQ) + *Veiled Court* & *Samsara Shogi*.
+- **[docs/README.md](docs/README.md)** — Tóm tắt & chỉ mục đọc nhanh.
 
-### Đặc tả kỹ thuật cốt lõi (`docs/specs/core/`)
-- [01 — Core Gameplay](docs/specs/core/01-core-gameplay.md) | [02 — Chess Module](docs/specs/core/02-chess-module.md) | [03 — Rule Engine](docs/specs/core/03-rule-engine.md)
-- [04 — Chaos Rule Library](docs/specs/core/04-chaos-rule-library.md) | [06 — Troll & Boss](docs/specs/core/06-troll-and-boss-gameplay.md) | [08 — Technical Architecture](docs/specs/core/08-technical-architecture.md)
-- [11 — Content & Data](docs/specs/core/11-content-and-data.md) | [21 — Implementation Plan](docs/specs/core/21-detailed-technical-implementation-plan.md) | [22 — API & Module Contract](docs/specs/core/22-api-and-module-contract.md)
-- [32 — Cross-Document Technical Audit](docs/specs/core/32-cross-document-technical-audit.md)
-
-## Cấu trúc thư mục
+## Cấu trúc hiện tại
 
 ```text
 chaos_board/
-├── project.godot          # Godot 4 project config
-├── docs/                  # Tài liệu thiết kế (ignored by Godot via .gdignore)
-│   ├── MVP_LOCK.md        # Phạm vi khóa cứng Phase 1 (Vertical Slice)
-│   ├── README.md          # Chỉ mục & thứ tự đọc tài liệu
-│   ├── GDD.md             # Tầm nhìn tổng thể v0.2
-│   └── specs/
-│       ├── core/          # Lõi kỹ thuật & gameplay (01–12, 21, 22, 32)
-│       ├── production/    # Sản xuất mở rộng (13–20, 23–26, 30, 31)
-│       └── deferred/      # Tạm hoãn hậu MVP (27–29)
-├── core/                  # CHAOS CORE (foundation, board, units, actions, rules, transactions, events)
-├── modules/               # Game Modules (chess/)
-├── content/               # Data-driven content (rules/, bosses/, artifacts/)
-├── systems/               # Systems (challenge/, progression/, replay/, save/)
-├── ui/                    # Presentation layer
-└── tests/                 # unit/, integration/, fixtures/
+├── project.godot          # Cấu hình Godot 4.7+ (trống scene gameplay, giữ sẵn plugin GUT)
+├── docs/                  # 2 mẫu thiết kế chuẩn (ignored by Godot via .gdignore)
+│   ├── README.md
+│   ├── DESIGN_1_CROWNBREAKER.md
+│   └── DESIGN_2_SOVEREIGNS_ANTE.md
+├── assets/                # Asset dùng chung đã giữ lại (quân cờ SVG CC0, SFX Kenney CC0, key art)
+├── addons/gut/            # GUT v9.7.1 test framework
+└── scripts/               # Helper scripts
 ```

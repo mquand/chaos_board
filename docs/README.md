@@ -1,54 +1,16 @@
-# Tài liệu CHAOS BOARD — Chỉ mục & Thứ tự đọc
+# Tài liệu thiết kế CHAOS BOARD
 
-Để tránh quá tải khi phát triển, bộ tài liệu được chia thành **4 lớp** theo thứ tự ưu tiên thực thi:
+Toàn bộ code và tài liệu thiết kế cũ (*Rulebreaker / Chaos Amalgam 6-trong-1*) đã được xóa để làm lại từ đầu dựa trên **2 bản thiết kế chuẩn** dưới đây:
 
----
+1. **[Mẫu 1 — Crownbreaker: Debt & Gambit](DESIGN_1_CROWNBREAKER.md)** *(nguồn Gemini Share)*
+   - **Trọng tâm chính (#1):** `Crownbreaker: Debt & Gambit` — PvE Roguelike giải đố bàn `6×6` kết hợp công thức nổ điểm kiểu *Balatro* (`Score = (Base + ∑Tactical + ∑FlatChips) × (1 + ∑AddMult) × ∏xMult`), 4 chất liệu quân (`NORMAL`, `GLASS`, `GOLD`, `STEEL`), `15` Relics chia theo 3 build, `3` Ante (`9` Blind), AI **Greedy Intent** hiện mũi tên đỏ kiểu *Into the Breach*.
+   - **Mẫu phụ đi kèm trong tài liệu:** `#11 Phantom Crown` (PvP đi lậu + bắt bài *Pass / Call Bluff*) và `#6 Lawbreaker Chess` (PvP thanh Hiến Pháp 3 khe FIFO).
 
-## 1. Tài liệu khóa phạm vi thực thi (Đọc đầu tiên)
-- [MVP_LOCK.md](MVP_LOCK.md) — **Nguồn chuẩn để code Phase 1 (Vertical Slice):** phạm vi khóa cứng, 3 Chaos Rules mẫu, 1 Boss (*The Rulebreaker*), bảng cân bằng Challenge Economy và 3 cột mốc thi công.
-- [DEMO_VISION.md](DEMO_VISION.md) — **Định hướng nâng cấp Public Demo:** 5 trụ cột tạo độ cuốn, Juice, Show Don't Tell & UI Tricks.
-
-## 2. Tổng quan dự án (Tầm nhìn gốc)
-- [GDD.md](GDD.md) — Game Design Document v0.2 (bức tranh tổng thể dài hạn).
-
-## 3. Đặc tả kỹ thuật & thiết kế chi tiết (`docs/specs/`)
-
-### A. Lõi kỹ thuật & Gameplay (`specs/core/`) — Tham chiếu trực tiếp khi code
-| File | Vai trò |
-| :--- | :--- |
-| [01 — Core Gameplay](specs/core/01-core-gameplay.md) | Vòng đời trận, Match State, Action Pipeline, Transaction |
-| [02 — Chess Module](specs/core/02-chess-module.md) | Hợp đồng và test suite của module Chess |
-| [03 — Rule Engine](specs/core/03-rule-engine.md) | 3 tầng luật, priority, stacking, conflict & trigger |
-| [04 — Chaos Rule Library](specs/core/04-chaos-rule-library.md) | Phân loại và đặc tả các luật mẫu |
-| [05 — Chaos & Hybrid Gameplay](specs/core/05-chaos-and-hybrid-gameplay.md) | Quy tắc ghép module bổ trợ *(Hậu MVP)* |
-| [06 — Troll & Boss Gameplay](specs/core/06-troll-and-boss-gameplay.md) | Proposal Track, Challenge, Boss profiles |
-| [07 — Game Mode & Roguelite](specs/core/07-game-mode-and-roguelite-progression.md) | Chaos Run, Slots/Budget, Economy *(Hậu Vertical Slice)* |
-| [08 — Technical Architecture](specs/core/08-technical-architecture.md) | Kiến trúc Godot 4, ranh giới sở hữu state |
-| [09 — UI/UX & Interaction](specs/core/09-ui-ux-and-interaction.md) | Bố cục Match Screen, Rule Inspector, Challenge UX |
-| [10 — AI & Bot](specs/core/10-ai-and-bot.md) | Heuristic Bot, Boss behavior & memory permissions |
-| [11 — Content & Data](specs/core/11-content-and-data.md) | Quy ước ID, Schema, Canonical Enums, Validation |
-| [12 — QA & Testing](specs/core/12-qa-testing-and-validation.md) | Critical invariants, test pyramid, release gates |
-| [21 — Detailed Tech Plan](specs/core/21-detailed-technical-implementation-plan.md) | Trình tự dựng code Phase A–H |
-| [22 — API & Module Contract](specs/core/22-api-and-module-contract.md) | Public contracts giữa Core, Module, Rule Engine, UI |
-| [32 — Cross-Document Audit](specs/core/32-cross-document-technical-audit.md) | Các chốt chuẩn kỹ thuật P0/P1 & Ownership Matrix |
-
-### B. Sản xuất mở rộng (`specs/production/`) — Dùng từ giai đoạn mở rộng Single-player
-- [13 — Game Balance & Economy](specs/production/13-game-balance-and-economy.md)
-- [14 — Art & Visual](specs/production/14-art-and-visual.md)
-- [15 — Audio](specs/production/15-audio.md)
-- [16 — Narrative & Worldbuilding](specs/production/16-narrative-and-worldbuilding.md)
-- [17 — Accessibility & Localization](specs/production/17-accessibility-and-localization.md)
-- [18 — Tutorial & Onboarding](specs/production/18-tutorial-and-onboarding.md)
-- [19 — Production Roadmap](specs/production/19-production-roadmap-and-milestone.md)
-- [20 — Risk Management & ADR](specs/production/20-risk-management-and-decision-log.md)
-- [23 — Build, CI/CD & DevOps](specs/production/23-build-cicd-and-devops.md)
-- [24 — Save Data & Migration](specs/production/24-save-data-and-migration.md)
-- [25 — Security & Anti-Cheat](specs/production/25-security-and-anti-cheat.md)
-- [26 — Performance & Platform](specs/production/26-performance-and-platform-requirements.md)
-- [30 — Asset Inventory](specs/production/30-production-asset-inventory.md)
-- [31 — Test Plan & Case Catalog](specs/production/31-test-plan-and-test-case-catalog.md)
-
-### C. Tạm hoãn (`specs/deferred/`) — Ngoài phạm vi phát triển hiện tại
-- [27 — Monetization & DLC](specs/deferred/27-monetization-and-dlc.md)
-- [28 — Release & Distribution](specs/deferred/28-release-and-distribution.md)
-- [29 — Live Operations](specs/deferred/29-live-operations-and-post-launch-support.md)
+2. **[Mẫu 2 — Sovereign's Ante](DESIGN_2_SOVEREIGNS_ANTE.md)** *(nguồn Google Doc — Thiết Kế Board Game)*
+   - **Trọng tâm chính (#1 — `81.5/90`):** `Sovereign's Ante` — Bàn `6×6` với `4` ô Tế Đàn (`C3, D3, C4, D4`), Vua `30 HP` (trần `40 HP`, bất khả xâm phạm trực tiếp), `4` pha mỗi vòng (*Draw/Mulligan → The Ante đặt cược HP → `2 AP` Action/Card → Check Resolution*), kèm trọn bộ:
+     - **Official Print-and-Play Rulebook**
+     - `20` Command Cards (Di chuyển / Chiến thuật / Tâm lý) & `12` Vương Ấn (Relics)
+     - `4` Vị Vua khởi đầu (*Vua Chiến Tranh*, *Con Bạc*, *Ảo Ảnh*, *Huyết Tế*) + `1` Vua mở khóa (*Vua Dị Giáo*)
+     - `8` Boss Roguelike Campaign theo 3 Hồi mang luật gian lận (*Kaiji / Liar Game / Inscryption*)
+     - Bản đồ 40 tầng *Ascent Lattice*, `10` Sự kiện Tâm lý chiến, Chợ Đen / Lò Rèn / Bàn Khắc Chữ / Tín Dụng Đen, Cân bằng kinh tế và `15` phán quyết FAQ xử lý biên.
+   - **Mẫu phụ đi kèm trong tài liệu:** `#3 Veiled Court` (`80.5/90`) và `#2 Samsara Shogi` (`76.5/90`).

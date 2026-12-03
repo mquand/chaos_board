@@ -11,8 +11,7 @@ config_version=5
 [application]
 
 config/name="CHAOS BOARD"
-config/description="Strategy / Board Game / Roguelite / Bluffing / Rule Manipulation"
-run/main_scene="res://ui/main.tscn"
+config/description="6x6 Tactical Board Game / Roguelike / Mind-Game"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -22,11 +21,6 @@ window/size/viewport_width=1280
 window/size/viewport_height=720
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
-
-[internationalization]
-
-locale/translations=PackedStringArray("res://assets/localization/translations.en.translation", "res://assets/localization/translations.vi.translation")
-locale/fallback="en"
 
 [editor_plugins]
 
